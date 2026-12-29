@@ -160,3 +160,16 @@ nav{gap:16px}.faqLink{display:none}
 .intro .more{display:flex;justify-content:center;margin:10px auto 0}
 }
 @media(max-width:370px){nav{gap:9px;font-size:13px}.brand{font-size:19px}.outline{padding:8px}.wrap{width:94%}}
+footer.wrap{flex-wrap:wrap;gap:12px;font-size:14px}
+.support{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:4px}
+.support a{display:inline-flex;align-items:center;gap:10px;color:var(--green);font-weight:550;min-height:40px}
+.support svg{width:18px;stroke-width:1.55}
+.support a:hover{text-decoration:underline;text-underline-offset:4px}
+header .brand img{width:clamp(128px,18vw,186px);height:auto;display:block}
+.brand-signature img{display:block;width:100%;height:auto;border-radius:20px}
+.brand-signature{margin-bottom:32px}
+@media(max-width:640px){
+ header .brand img{width:clamp(109px,35vw,149px)}
+ .brand-signature img{border-radius:12px}
+ .brand-signature{margin-bottom:18px}
+}
