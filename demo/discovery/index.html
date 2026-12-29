@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><meta name="robots" content="noindex"><script src="/demo/simulation.js"></script><link rel="stylesheet" href="/demo/banner.css"><script src="/demo/static/language.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/demo/static/favicon.svg">
+<title>SupraBox · Découverte</title>
+<link rel="stylesheet" href="/demo/static/style.css">
+<link rel="stylesheet" href="/demo/static/discovery.css"><header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#c6f885"/><path d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v5" stroke="#14271f" stroke-width="2.8" stroke-linecap="round"/></svg> SupraBox</div><nav class="sections" aria-label="Sections"><a href="/demo/library/">Bibliothèque</a><a href="/demo/playlists/">Playlists</a><a href="/demo/discovery/" aria-current="page">Découverte</a><a href="/demo/traitement/">Traitement</a><a href="/demo/settings/">Paramètres</a></nav><div class="live" id="live">Connexion…</div><button type="button" class="themeToggle" aria-label="Activer le thème clair" title="Thème clair">☼</button></div></header>
+<div id="feedback" class="wrap error" role="alert"></div>
+<main class="wrap" id="overview">
+<section class="hero"><div><small>SUPRABOX &nbsp; / &nbsp; 1.3.3</small><h1>Découverte</h1><p id="subtitle"></p></div>
+<div class="commands"><a href="/demo/playlists/">Mes playlists →</a><button id="stop" hidden>Arrêter</button><button class="primary" id="sync">Actualiser les classements</button></div></section>
+<div id="progress" role="status"></div>
+<nav class="subtabs" id="views" aria-label="Découverte"><button data-view="home">Pour toi</button><button data-view="chart" class="active">Tendances</button><button data-view="rise">Progressions</button><button data-view="fr">Scène française</button><button data-view="world">International</button><button data-view="gems">Pépites</button><button data-view="radar">Nouveautés</button><button data-view="missing">Albums manquants</button></nav>
+<section id="personal"><div class="fields">
+<select id="profile" aria-label="Profil musical"></select><label>Familier <input type="range" min="0" max="100" step="5" id="level" aria-label="Niveau de découverte"> Aventurier · <output id="intensity"></output></label>
+<button id="fetchStats" hidden>Synchroniser Jellyfin</button><button id="clearStats" hidden>Effacer les statistiques locales</button></div>
+<div id="profileStats"></div>
+<details><summary>Comment fonctionne la sélection ?</summary><p>Seul ton profil Jellyfin connecté est visible sur ton compte SupraBox. Les compteurs et dernières lectures de Jellyfin sont importés sur demande. Les genres cumulent un point par lecture et huit par favori. Le score est un repère de préférence, sans valeur de probabilité. Il combine écoutes, genres, favoris, collection, proximité et classement. Le curseur privilégie les artistes connus ou les découvertes. Les suggestions sans données suffisantes sont masquées.</p>
+<p>Chaque vendredi, jusqu’à dix albums absents sont tirés parmi les résultats disponibles. Les pépites ont moins de 10 000 écoutes et une note de 3,5/5 ou plus. Les incontournables ont au moins cinq votes et 4/5. Les progressions gagnent au moins cinq places.</p></details></section>
+<section id="prefs"><div class="fields">
+<select id="chartSource" aria-label="Source du classement"></select>
+<select id="week" aria-label="Semaine"></select>
+<select id="artist" aria-label="Artiste" hidden></select>
+<select id="period" aria-label="Période" hidden><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="90">90 derniers jours</option><option value="future">À venir</option></select>
+<select id="kind" aria-label="Type de parution" hidden><option value="Album">Albums studio</option><option value="Réédition">Rééditions possibles</option><option>Live</option><option>EP</option><option>Single</option><option>Compilation</option><option value="all">Tous les types</option></select>
+<select id="filter" aria-label="Sélection"></select>
+<select id="sort" aria-label="Trier"></select>
+<input type="search" id="query" aria-label="Rechercher" placeholder="Artiste, album…">
+</div>
+<div class="strip"><span id="counts"></span><label><input id="hidden" type="checkbox"> Afficher les éléments ignorés</label><span id="origin"></span></div>
+</section>
+<details id="settings"><summary>Sources et synchronisation</summary>
+<p>ListenBrainz et les extensions activées fournissent les classements hebdomadaires. Les progressions comparent deux semaines consécutives de la même source. Le pays désigne le classement, indépendamment de la nationalité des artistes.</p>
+<p>Actualise d’abord l’index dans Bibliothèque. Le radar et les discographies utilisent les identifiants des artistes. La synchronisation les envoie à MusicBrainz et ListenBrainz. Les vignettes visibles proviennent de Cover Art Archive.</p>
+<p>Les rééditions possibles sont des éditions officielles parues au moins 90 jours après la première sortie. La recherche couvre les 90 derniers jours et les 365 prochains. Une réédition ne garantit pas un remaster.</p>
+<label><input type="checkbox" id="auto"> Actualiser automatiquement les discographies chaque semaine</label>
+</details>
+<div class="commands" id="coverSearch" hidden><button id="findCovers">Rechercher les pochettes</button><small>Envoie à MusicBrainz les artistes et titres sans pochette du classement sélectionné.</small></div>
+<div id="results"></div>
+<button id="more" hidden>Afficher la suite</button>
+<footer>SupraBox 1.3.3 · Les extraits disponibles dépendent d’Amazon Music.</footer>
+</main><script type="application/x-supra" data-supra="/demo/static/navigation.js"></script><script type="application/x-supra" data-supra="/demo/static/home.js"></script><script type="application/x-supra" data-supra="/demo/static/discovery.js"></script></html>

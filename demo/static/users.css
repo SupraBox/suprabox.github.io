@@ -1,0 +1,49 @@
+.accessPage{--line:#81918d55;--highlight:var(--flash);--surface:var(--tonePanel,#161e20)}
+.accessPage[data-theme=light]{--highlight:var(--deep);--surface:white}
+.accessPage main{max-width:1020px;padding-bottom:72px}
+.accessPage h1{font-size:clamp(26px,4vw,36px);margin:26px 0 18px}
+.accessPage h2{margin:0;font-size:21px}
+#accessTabs{margin-bottom:16px;position:sticky;top:var(--tools-bottom);z-index:5;background:var(--toneNight,#101516)}
+body[data-theme=light] #accessTabs{background:var(--toneDay,#f4f7f4)}
+.accessCard,#userDialog{padding:clamp(14px,3vw,26px);background:var(--surface);color:inherit;border-radius:16px;border:1px solid var(--line);overflow-wrap:anywhere}
+.accessCard button,#accessTabs button,#userDialog button{min-height:44px}
+.accountHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.accountHead h2{min-width:0;flex:1}
+#userList article{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+#userList article:last-child{padding-bottom:0}
+#userList article b{font-size:14px}
+#userList [data-enabled=true] b,#oidcState{color:var(--highlight)}
+#userList{margin-top:20px}
+:is(#userDialog,.accessCard) p:not(:empty){margin:12px 0}
+#userList p:not(:empty){margin:2px 0}
+#userForm{display:grid;gap:10px}
+#userForm .actions{justify-content:end;margin-top:8px}
+#userForm p:not(:empty){margin:0}
+#userError:not(:empty){border-left:3px solid currentColor;padding-left:8px}
+#userForm label,#oidcForm label{display:grid;gap:6px;font-weight:600;font-size:14px}
+:is(#userForm,#oidcForm) label span{font-size:13px;font-weight:400}
+:is(#userForm,#oidcForm) :is(input:not([type=checkbox]),select){
+ background:var(--surface);color:inherit;font:inherit;font-weight:400;font-size:16px;width:100%;min-width:0;
+ border:1px solid #81918daa;min-height:44px;padding:8px 10px;border-radius:9px
+}
+#oidcForm fieldset{margin:18px 0 0;padding:0;border:0;min-width:0}
+#oidcForm legend,#oidcForm h3{font-weight:650;font-size:16px;padding:0;margin:20px 0 14px}
+#oidcForm .check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#oidcForm .check input{width:19px;height:19px;flex:none;margin:0;accent-color:var(--highlight)}
+.accessFields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px;align-items:start}
+.wide{grid-column:1/-1}
+.copyField button{flex:none}
+.copyField{display:flex;gap:6px;margin-top:6px}
+#oidcForm .actions{margin-top:16px}
+#oidcStatus:not(:empty),#accountStatus:not(:empty){padding:12px;border-left:3px solid var(--highlight)}
+#closeUser{font-size:24px;padding:2px 12px}
+@media(max-width:680px){
+ #accessTabs button{flex:1;padding:8px 4px;font-size:13px}
+ #userList article{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+ #userList article button{grid-column:2;grid-row:1/3}
+ #userList p{font-size:13px}
+ .accessFields{grid-template-columns:minmax(0,1fr)}
+ #oidcForm .actions button{width:100%}
+ .accountHead .primary{padding:10px;font-size:13px}
+ #userDialog{width:95vw}
+}

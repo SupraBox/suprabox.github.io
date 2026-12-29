@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><meta name="robots" content="noindex"><script src="/demo/simulation.js"></script><link rel="stylesheet" href="/demo/banner.css"><script src="/demo/static/language.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/demo/static/favicon.svg">
+<title>SupraBox · Import</title>
+<link rel="stylesheet" href="/demo/static/repair.css"><script type="application/x-supra" data-supra="/demo/static/simulation.js"></script><script defer type="application/x-supra" data-supra="/demo/static/repair.js"></script>
+<style>#contents,.row .state,#zipStatus{overflow-wrap:anywhere}#contents .duplicateBox article{min-width:0}#contents .actions{flex-wrap:wrap}</style>
+<link rel="stylesheet" href="/demo/static/style.css">
+<header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#c6f885"/><path d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v5" stroke="#14271f" stroke-width="2.8" stroke-linecap="round"/></svg> SupraBox</div><nav class="sections" aria-label="Sections"><a href="/demo/library/">Bibliothèque</a><a href="/demo/playlists/">Playlists</a><a href="/demo/discovery/">Découverte</a><a href="/demo/traitement/" class="selected">Traitement</a><a href="/demo/settings/">Paramètres</a></nav><div class="live" id="live">Connexion…</div><button type="button" class="themeToggle" aria-label="Activer le thème clair" title="Thème clair">☼</button></div></header>
+<div id="feedback" class="wrap error" role="alert"></div>
+<main class="wrap" id="overview">
+<nav class="subnav" aria-label="Traitement"><a href="/demo/traitement/" aria-current="page">Import</a><a href="/demo/maintenance/">Maintenance</a></nav>
+<section class="hero"><div><small>TRAITEMENT</small><h1>Albums et singles</h1><p id="route"></p></div><button id="scan" class="primary">↻ &nbsp; Actualiser la liste</button></section>
+<section id="zipDrop" aria-label="Importer des fichiers sans perte">
+<div><strong>Dépose un ZIP ou des fichiers sans perte</strong><p id="zipHelp">Vérification du dossier d’entrée…</p></div>
+<input id="zipInput" type="file" accept=".zip,.flac,.m4a,.wav,.aif,.aiff,application/zip,audio/flac" multiple hidden>
+<button id="zipChoose" disabled>Choisir des fichiers</button><button id="zipCancel" hidden>Annuler</button>
+<button id="zipRetry" hidden>Réessayer les échecs</button>
+<progress aria-label="Progression du fichier en cours" id="zipProgress" hidden max="1"></progress><div id="zipStatus" role="status"></div>
+</section>
+<details class="help"><summary>Comment préparer mes fichiers ?</summary>
+<p><b>Formats</b> · FLAC, ALAC (.m4a), WAV et AIFF. Les sources ALAC ou PCM entier mono et stéréo 16 ou 24 bits sont converties en FLAC et contrôlées avant validation manuelle. Le fichier ou le ZIP d’origine reste dans le dossier d’entrée.</p>
+<p><b>Single</b> · Un fichier audio déposé seul correspond à une édition d’une piste. Pour un album, réunis toutes ses pistes dans un ZIP.</p>
+<p><b>Album</b> · Place les pistes à la racine du ZIP ou dans un dossier unique. Un ZIP complet rejoint immédiatement la file.</p>
+<p><b>Plusieurs disques</b> · Utilise des dossiers CD1, CD2 avec des pistes numérotées par disque ou en continu. Dans un dossier ou un ZIP à plat, une numérotation continue est aussi acceptée après vérification. Pour corriger les positions, ouvre les détails de l’import et choisis « Associer les pistes à la main ».</p></details>
+<div id="notice"></div>
+<div class="stats" id="stats"></div>
+<section class="tools" id="importTools"><nav class="subtabs" id="tabs" aria-label="État des imports"></nav><input type="search" id="search" placeholder="Rechercher un album…" aria-label="Rechercher un album"></section>
+<div id="rows"></div>
+<footer>FLAC conservés dans les archives &nbsp; · &nbsp; Opus pour Jellyfin &nbsp; · &nbsp; ReplayGain −18 LUFS</footer>
+</main>
+<section class="wrap page" hidden id="detail"><button data-back>← Imports</button><div id="contents"></div></section>
+<script type="application/x-supra" data-supra="/demo/static/navigation.js"></script>
+<script type="application/x-supra" data-supra="/demo/static/app.js"></script><script type="application/x-supra" data-supra="/demo/static/upload.js"></script>
+</html>

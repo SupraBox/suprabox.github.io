@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SupraBox · Ta musique, chez toi</title>
+<meta name="description" content="Organise et écoute ta collection musicale depuis ton propre serveur. Découvre SupraBox avec 30 albums fictifs.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="site.css">
+<script src="demo.js" defer></script>
+</head>
+<body id="haut">
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8Q6 2 8.6 3.5L21 11q1.6 1 0 2L8.6 20.5Q6 22 6 19.2Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 5v14M17 5v14"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="lib" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 5l6 14"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M3 4h9l9 9-8 8L3 11Z"/><circle cx="8" cy="8" r="1"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M3 11v3m4-8v13m5-16v18m5-14v10m4-7v4"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path fill="currentColor" d="M5 5v14l11-7zM19 5v14"/></symbol>
+</defs></svg>
+<header class="wrap"><a class="brand" href="#haut"><img src="assets/logo.svg" alt="" width="38" height="38">SupraBox</a>
+<nav><a href="#modules">Modules</a><a class="faqLink" href="#faq">FAQ</a><a href="/getting-started/">Démarrer</a><a class="outline" href="/demo/">Voir la démo <svg><use href="#arrow"/></svg></a></nav></header>
+<main>
+<div class="stage">
+<svg id="ribbon" viewBox="0 0 1440 670" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="wrap hero">
+<section class="intro">
+<p class="eyebrow"><i></i> Serveur musical modulaire</p>
+<h1>Ta musique,<br><em>chez toi.</em></h1>
+<p class="lead">Écoute tes albums sur ton serveur. Active les modules dont tu as besoin pour corriger les titres, ranger ta collection ou préparer des copies pour le mobile.</p>
+<a class="cta" href="/demo/"><svg><use href="#play"/></svg>Essayer la démo</a>
+<a class="more" href="/getting-started/">Guide de démarrage <span>→</span></a>
+</section>
+<section id="demo" aria-label="Démo interactive de SupraBox">
+<div class="app">
+<div class="bar"><span class="brand"><img src="assets/logo.svg" width="25" height="25" alt="">SupraBox</span><span class="demoLabel">Démo interactive</span></div>
+<div class="switch" role="group" aria-label="Vue de la démo">
+<button data-view="0" aria-pressed="true"><svg><use href="#lib"/></svg>Bibliothèque</button>
+<button data-view="1" aria-pressed="false"><svg><use href="#tag"/></svg>Métadonnées</button>
+<button data-view="2" aria-pressed="false"><svg><use href="#wave"/></svg>Écoute</button>
+</div>
+<div class="panels">
+<div class="panel" id="catalog"><h2>Albums <span>03</span></h2><div class="albums"></div></div>
+<div class="panel" id="tags" hidden><h2>Vérifier les titres</h2><p id="context"></p>
+<div id="diff"></div><div class="row"><button id="apply"></button><span id="result" role="status"></span></div></div>
+<div class="panel" id="listen" hidden><h2>File d’attente</h2><div id="queue"></div></div>
+</div>
+<div class="player">
+<img id="art" alt="" width="48" height="48">
+<div class="now" aria-live="polite"><b id="track"></b><span id="artist"></span></div>
+<div class="controls">
+<button id="prev" aria-label="Titre précédent"><svg><use href="#next"/></svg></button>
+<button id="toggle" aria-label="Lancer la simulation"><svg><use href="#play"/></svg></button>
+<button id="forward" aria-label="Titre suivant"><svg><use href="#next"/></svg></button>
+</div>
+<div class="scrub"><span id="time"></span><div class="timeline"><svg id="signal" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" min="0" aria-label="Position de lecture simulée"></div><span id="duration"></span></div>
+</div>
+</div>
+<p class="caption">Aperçu silencieux · 3 extraits audio dans la démo</p>
+</section>
+</div></div>
+<section class="wrap modular" id="modules">
+<p class="eyebrow"><i></i> À la carte</p>
+<h2>Un lecteur, sept modules.</h2>
+<p>La bibliothèque et le lecteur restent toujours disponibles. Essaie un profil puis ajuste les modules pour voir ce qui te convient.</p>
+<div class="profiles" role="group" aria-label="Profils de fonctionnement">
+<button aria-pressed="true" data-count="2"><img src="assets/listening.svg" alt=""><b>Écoute</b><span>Explore tes albums et crée tes radios.</span></button>
+<button aria-pressed="false" data-count="5"><img src="assets/management.svg" alt=""><b>Organisation</b><span>Repère les erreurs et corrige tes fichiers.</span></button>
+<button aria-pressed="false" data-count="7"><img src="assets/full.svg" alt=""><b>Complet</b><span>Importe tes albums et prépare tes copies Opus ou MP3.</span></button>
+</div>
+<div class="choices"><strong aria-live="polite">Écoute · 2/7</strong>
+<div><label><input type="checkbox" checked>Découverte</label><label><input type="checkbox" checked>Playlists</label><label><input type="checkbox" >Métadonnées</label><label><input type="checkbox" >Santé</label><label><input type="checkbox" >Rangement</label><label><input type="checkbox" >Imports</label><label><input type="checkbox" >Multiformat</label></div></div>
+<p class="aside">Cette simulation reste sur la page. Dans SupraBox, l’administrateur peut modifier le profil à tout moment pour tous les utilisateurs.</p>
+<a class="guideLink" href="/getting-started/">Installer SupraBox et choisir mon profil →</a>
+</section>
+<section class="wrap features" id="usages" aria-label="Fonctionnalités">
+<a href="#demo" data-start="0"><svg><use href="#lib"/></svg><h2>Parcours tes albums</h2><p>Retrouve tes artistes, tes favoris et les différentes éditions de chaque album.</p></a>
+<a href="#demo" data-start="1"><svg><use href="#tag"/></svg><h2>Vérifie avant de corriger</h2><p>Compare les titres avec MusicBrainz et prévisualise les changements avant de les appliquer.</p></a>
+<a href="#demo" data-start="2"><svg><use href="#wave"/></svg><h2>Garde le fil</h2><p>Continue à écouter pendant que tu navigues et pilote ta file depuis un autre appareil.</p></a>
+</section>
+<section class="wrap faq" id="faq"><h2>Questions fréquentes</h2>
+<div><details><summary>Où sont stockés mes albums ?</summary><p>SupraBox lit les fichiers de ton serveur. Tu choisis les dossiers à lui donner et tu gardes la main sur tes originaux.</p></details>
+<details><summary>Quels formats puis-je écouter ?</summary><p>SupraBox gère le FLAC, l’Opus et le MP3. La lecture directe dépend du navigateur ou du récepteur DLNA utilisé.</p></details>
+<details><summary>Faut-il installer Jellyfin ?</summary><p>Non. Tu peux écouter ta collection dans le navigateur. Si tu utilises déjà Jellyfin, tu peux aussi le connecter pour synchroniser tes playlists.</p></details>
+<details><summary>Comment essayer cette démo ?</summary><p>Explore 30 albums fictifs et teste une correction avec le guide. Dans la démo, ouvre ♫ EQ pour écouter trois extraits de 30 secondes. Les autres pistes sont silencieuses. Aucun fichier personnel n’est utilisé.</p><a href="/demo/">Ouvrir la démo →</a></details></div>
+</section>
+</main><footer class="wrap"><span>SupraBox</span><a href="#haut">Retour en haut ↑</a></footer>
+</body></html>

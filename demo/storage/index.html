@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><meta name="robots" content="noindex"><script src="/demo/simulation.js"></script><link rel="stylesheet" href="/demo/banner.css"><script src="/demo/static/language.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/demo/static/favicon.svg">
+<title>SupraBox · Stockage</title>
+<link rel="stylesheet" href="/demo/static/style.css">
+<link rel="stylesheet" href="/demo/static/library.css"><link rel="stylesheet" href="/demo/static/maintenance.css"><link rel="stylesheet" href="/demo/static/storage.css"><link rel="stylesheet" href="/demo/static/admin-beta.css"><header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#c6f885"/><path d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v5" stroke="#14271f" stroke-width="2.8" stroke-linecap="round"/></svg> SupraBox</div><nav class="sections" aria-label="Sections"><a href="/demo/library/">Bibliothèque</a><a href="/demo/playlists/">Playlists</a><a href="/demo/discovery/">Découverte</a><a href="/demo/traitement/">Traitement</a><a href="/demo/settings/" class="selected">Paramètres</a></nav><div class="live" id="live">Connexion…</div><button type="button" class="themeToggle" aria-label="Activer le thème clair" title="Thème clair">☼</button></div></header>
+<div id="feedback" class="wrap error" role="alert"></div>
+<main id="overview" class="wrap">
+<nav class="subnav" aria-label="Paramètres"><a href="/demo/settings/">Configuration</a><a href="/demo/settings/?section=integrations">Intégrations</a><a href="/demo/settings/?section=extensions" id="extensionsLink">Extensions</a><a href="/demo/settings/?section=metadata">Métadonnées</a><a href="/demo/settings/?section=intelligence">Intelligence musicale</a><a href="/demo/settings/?section=schedule">Planification</a><a href="/demo/storage/" aria-current="page">Stockage</a><a href="/demo/performance/">Performances</a><a href="/demo/users/">Utilisateurs et accès</a></nav>
+<section class="hero"><div><small>PARAMÈTRES &nbsp; / &nbsp; VOLUMES</small><h1>Stockage</h1>
+<p id="summary" role="status">Mesure de l’espace disponible…</p></div>
+<button class="primary" id="refreshStorage">↻ Actualiser</button></section>
+<p id="account"></p>
+<details class="box" id="recoveryBox">
+<summary>Sauvegarde complète de SupraBox</summary>
+<p>Les comptes, réglages, playlists, files et historiques sont sauvegardés avec les secrets enregistrés dans /state. Les sessions ne sont pas rétablies.</p>
+<h2>Prérequis de la sauvegarde hors ligne</h2>
+<p id="recoveryNotice" role="status"></p><ul id="recoveryChecks"></ul>
+<button type="button" id="recoveryReload">Vérifier à nouveau</button>
+<h2>Procédure pour l’administrateur</h2>
+<p>Arrête SupraBox et les autres écritures sur les volumes. Utilise un conteneur de maintenance isolé avec les mêmes montages, un dossier de sauvegarde et un dossier privé séparé pour la clé. Les commandes ci-dessous sont des exemples à adapter.</p>
+<label><input type="checkbox" id="includeMedia"> Inclure aussi les fichiers des volumes audio</label>
+<p>Par défaut, seuls les nombres et tailles des fichiers externes sont inventoriés. Conserve la clé séparément. Sans elle, la sauvegarde est illisible. Génère-la une seule fois.</p>
+<pre id="backupCommands" hidden></pre>
+<p>Vérifie l’espace avec preview avant la création. Utilise une cible vierge privée (0700) pour la restauration. Remplace ID par l’identifiant obtenu avec check. Relance la même commande après une interruption.</p>
+<pre>python recovery_cli.py check /bundles/exemple --key /keys/offline.key --target /recovery
+python recovery_cli.py restore /bundles/exemple --key /keys/offline.key --target /recovery --confirm-id ID</pre>
+<p>Pour revenir à la génération précédente, arrête les écritures et utilise la commande suivante. Aucun montage en service ne change automatiquement.</p>
+<pre>python recovery_cli.py rollback --target /recovery --confirm-id ID</pre>
+</details>
+<details class="box" id="backups"><summary>Sauvegardes des corrections et de la maintenance <span id="backupSize"></span></summary>
+<p>Corrections des tags et maintenance globale. Les copies expirées sont supprimées chaque heure. Les lots interrompus restent protégés.</p>
+<form id="backupPolicy" class="actions"><label>Conservation en jours <input type="number" id="backupDays" min="0" max="3650" required disabled></label>
+<button disabled id="saveDays">Enregistrer</button><button type="button" id="reloadBackups">Actualiser</button></form>
+<p>0 conserve les copies sans limite. Le délai s’applique aussi aux sauvegardes existantes.</p>
+<p role="status" id="backupMessage"></p><div id="backupHistory"></div></details>
+<dialog id="backupDialog" aria-labelledby="backupPrompt"><h2 id="backupPrompt"></h2><p id="backupInfo"></p>
+<div class="actions"><button id="backupCancel" autofocus>Annuler</button><button id="backupConfirm">Confirmer</button></div></dialog>
+<details class="box" id="trashBox"><summary>Corbeille</summary><p id="retention"></p><div id="bin"></div><button class="danger" id="emptyTrash" disabled>Vider la corbeille</button>
+<p id="trashResult" role="status"></p></details>
+<dialog id="emptyDialog" aria-labelledby="emptyTitle"><h2 id="emptyTitle">Vider la corbeille ?</h2>
+<p id="emptyCount"></p><p>Cette suppression est définitive, même si le délai de conservation n’est pas écoulé. Les fichiers de la bibliothèque et les sauvegardes de maintenance restent en place.</p>
+<div class="actions"><button id="emptyCancel" autofocus>Annuler</button><button class="danger" id="emptyConfirm">Supprimer définitivement</button></div></dialog>
+
+<div id="volumes"></div>
+<section class="box" id="unavailable" hidden><h2>Mesure indisponible</h2><p></p></section>
+<details class="box"><summary>Comment lire ces chiffres ?</summary>
+<p>Le taux utilisé inclut tous les fichiers du système de fichiers, même ceux qui ne sont pas dans SupraBox. Les dossiers qui partagent le même espace sont regroupés selon les informations communiquées par Docker.</p>
+<p>L’espace réservé correspond aux blocs libres indisponibles pour le compte de l’application. Les droits d’écriture sont indiqués séparément pour chaque dossier. Le stockage temporaire /tmp peut être en mémoire.</p>
+<p>Les droits sont évalués à la racine de chaque dossier avec le compte de SupraBox, sans créer de fichier. Les sous-dossiers peuvent avoir des droits différents. Un montage en lecture seule bloque les écritures, même si les droits Linux les autorisent.</p>
+<p>Une ACL permet d’accorder des droits à un utilisateur ou à un groupe. Si elle est active, les chiffres du groupe indiquent son masque. Une ACL par défaut s’applique aux nouvelles entrées dans la limite des permissions demandées à la création.</p>
+<p id="indexNote"></p></details>
+</main><script type="application/x-supra" data-supra="/demo/static/navigation.js"></script><script type="application/x-supra" data-supra="/demo/static/storage.js"></script><script type="application/x-supra" data-supra="/demo/static/storage-trash.js"></script><script type="application/x-supra" data-supra="/demo/static/backups.js"></script><script type="application/x-supra" data-supra="/demo/static/admin-beta.js"></script></html>

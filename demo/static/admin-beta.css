@@ -1,0 +1,20 @@
+#scheduleBox form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));align-items:end;gap:14px;border-top:1px solid #89998e55;padding:18px 0}
+#scheduleBox form label,#recoveryBox label{display:flex;align-items:center;gap:9px;font-size:14px}
+#scheduleBox form label:not(:first-child){display:grid;min-width:0}
+#scheduleBox form input:not([type=checkbox]),#scheduleBox select{width:100%;min-width:0;max-width:100%;font:inherit}
+#scheduleBox [type=checkbox],#recoveryBox [type=checkbox]{width:auto;accent-color:var(--toneDeep,var(--flash))}
+#scheduleBox form p{grid-column:1/-1;margin:0}
+#scheduleBox>button,#recoveryBox>button,#recoveryBox label{margin-top:14px}
+#recoveryBox h2{font-size:17px;margin:20px 0 6px}
+#recoveryBox ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+#recoveryBox li{border:1px solid #89998e70;border-radius:8px;padding:6px 10px}
+#recoveryBox pre{font:13px/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;background:#80808018;padding:12px;border-radius:10px}
+#recoveryBox .failed,#scheduleBox .failed{color:#ffb6a2}
+body[data-theme="light"] :is(#scheduleBox,#recoveryBox) .failed{color:#932b19}
+#audioCheck{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:18px;border:1px solid #89998e55;border-radius:14px;background:color-mix(in srgb,var(--toneDeep,var(--flash)) 7%,transparent)}
+#audioCheck>div{flex:1 1 400px;min-width:0}
+#audioCheck h2{margin:0;font-size:19px}
+#audioCheck p{margin:6px 0 12px;line-height:1.45}
+#audioCheck progress{width:100%;margin-top:8px;accent-color:var(--toneDeep,var(--flash))}
+#scheduleBox form>*{min-width:0}
+#scheduleBox form input[type=checkbox]{flex-shrink:0}

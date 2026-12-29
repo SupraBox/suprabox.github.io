@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><meta name="robots" content="noindex"><script src="/demo/simulation.js"></script><link rel="stylesheet" href="/demo/banner.css"><script src="/demo/static/language.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/demo/static/favicon.svg">
+<title>SupraBox · Playlists</title>
+<link rel="stylesheet" href="/demo/static/style.css">
+<link rel="stylesheet" href="/demo/static/playlists.css">
+<link rel="stylesheet" href="/demo/static/radio-ui.css"><header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#c6f885"/><path d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v5" stroke="#14271f" stroke-width="2.8" stroke-linecap="round"/></svg> SupraBox</div><nav class="sections" aria-label="Sections"><a href="/demo/library/">Bibliothèque</a><a href="/demo/playlists/" aria-current="page">Playlists</a><a href="/demo/discovery/">Découverte</a><a href="/demo/traitement/">Traitement</a><a href="/demo/settings/">Paramètres</a></nav><div class="live" id="live">Connexion…</div><button type="button" class="themeToggle" aria-label="Activer le thème clair" title="Thème clair">☼</button></div></header>
+<div id="feedback" class="wrap error" role="alert"></div>
+<main class="wrap" id="overview">
+<nav id="musicViews" class="subnav" aria-label="Playlists et radio" hidden>
+<button aria-controls="personalLists" aria-pressed="true">Mes playlists</button>
+<button aria-controls="radio" aria-pressed="false">Radio</button>
+<button aria-controls="shared" aria-pressed="false">Partagées</button>
+</nav>
+<div id="personalLists">
+<div class="hero"><div><h1>Mes playlists</h1>
+<p>SupraBox propose des titres de ta bibliothèque selon le profil et l’ambiance choisis. Tu gardes la main sur la liste finale.</p></div></div>
+<div class="composer">
+<div class="plChoices">
+<form id="criteria" class="plBox">
+<fieldset><legend><span class="plNum">1</span> Choisir le profil</legend><div id="participants"></div></fieldset>
+<p class="plConsent">Pour une playlist commune, chaque profil doit donner son accord.</p>
+<h2><span class="plNum">2</span> Créer une proposition</h2>
+<div id="aiComposer" hidden>
+<label for="wish">Décris ta playlist</label>
+<textarea id="wish" rows="3" maxlength="500" placeholder="12 titres de rap des années 90"></textarea>
+<p>SupraBox sélectionne les titres. Ollama reçoit les critères reconnus ou l’activité et les ambiances possibles.</p>
+<button type="button" id="interpret">Créer avec Ollama</button>
+<p id="aiStatus" role="status"></p>
+<strong>Mode classique · sans filtres IA</strong>
+</div>
+<label>Ambiance<select id="intent" required aria-describedby="intentHint"></select></label>
+<p id="intentHint" aria-live="polite"></p>
+<label>Nombre de titres<input id="amount" type="number" min="1" max="150" value="20" required></label>
+<button class="primary" id="generate" disabled>Proposer une playlist</button>
+</form>
+<section class="plBox" id="savedLists"><h2>Brouillons enregistrés</h2><div id="drafts"></div></section>
+</div>
+<section id="editor" class="plBox">
+<div class="plStage"><span class="plNum">3</span> Écouter et ajuster</div>
+<h2 id="heading" tabindex="-1">Ta sélection</h2>
+<p id="notice" role="status">Chargement…</p>
+<section id="plCriteria" aria-label="Critères et résultats" hidden></section>
+<div class="plGuide">
+<p>La proposition apparaîtra ici. Écoute un titre avec ▶, change sa place ou demande un remplacement.</p>
+</div>
+<div class="plStage plSave"><span class="plNum">4</span> Enregistrer</div>
+<p class="plLocal">Retrouve ta playlist dans les brouillons de ton compte SupraBox. L’envoi à Jellyfin est facultatif.</p>
+<div id="playlist"></div>
+</section>
+<section id="plSession" class="plBox" aria-label="Session personnelle Jellyfin">
+<div><strong id="account">Jellyfin</strong><p id="connection" role="status">Vérification de la session…</p>
+<label hidden id="rememberLabel"><input type="checkbox" id="rememberJelly"> Lier Jellyfin à mon compte SupraBox sans limite de durée</label>
+<p hidden id="rememberHelp">La connexion reste disponible sur tes appareils et après un redémarrage. Seules les playlists autorisées seront mises à jour en arrière-plan.</p>
+<p id="lanNotice" hidden>Accès HTTP local non chiffré. Utilise uniquement un réseau de confiance.</p><div id="quickCode" hidden><strong></strong><span id="codeTime"></span><p>Dans Jellyfin, ouvre les paramètres de ton compte, choisis Quick Connect et saisis ce code. Ne le partage pas.</p></div></div>
+<div class="plActions" id="sessionActions"></div>
+</section>
+<details class="plAdvanced"><summary>Options avancées</summary>
+<section class="plBox" hidden id="notesPanel"><h2>Mes repères musicaux</h2>
+<p>Indique les titres qui correspondent à tes ambiances. Pour les trajets en famille, valide chaque version après écoute. Les fichiers restent intacts.</p>
+<form id="notesSearch"><label>Artiste ou titre<input type="search" required maxlength="120" id="notesQuery"></label><button>Rechercher</button></form>
+<div id="notesResult"></div></section>
+</details>
+</div></div>
+<section id="radio" hidden aria-labelledby="radioTitle">
+<div class="hero"><div><h1 id="radioTitle">Radio et recommandations</h1>
+<p>Explore ta bibliothèque ou démarre une radio en continu à partir d’un artiste ou d’un titre.</p></div></div>
+<div class="composer">
+<section class="plBox">
+<h2>Point de départ</h2>
+<form id="radioSearch"><label>Artiste ou titre<input type="search" required maxlength="120" placeholder="Rechercher dans la bibliothèque"></label><button>Rechercher</button></form>
+<div id="radioMatches"></div>
+<button id="forYou" aria-pressed="true">Pour toi</button>
+</section>
+<section class="plBox musicDetail" aria-labelledby="stationName">
+<h2 id="stationName" tabindex="-1">Pour toi</h2>
+<div id="stationActions" class="plActions"></div>
+<p id="radioStatus" role="status"></p><div id="stationTracks"></div>
+<button id="moreMusic" hidden>Afficher la suite</button>
+</section></div></section>
+<section id="shared" hidden aria-labelledby="sharedTitle">
+<div class="hero"><div><h1 id="sharedTitle">Playlists partagées</h1>
+<p>Invite des comptes SupraBox sans partager ton historique ni tes brouillons personnels.</p></div></div>
+<div class="composer">
+<section class="plBox">
+<div class="musicHeading"><h2>Mes listes</h2><button id="sharedRefresh">Actualiser</button></div>
+<div id="listIndex"></div>
+<details id="newList"><summary>Créer une playlist</summary>
+<form id="createList"><label>Nom<input required name="title" maxlength="120" autocomplete="off"></label>
+<label><input name="family" type="checkbox">Mode famille</label>
+<p>En famille, chaque version doit respecter les critères et être approuvée par le propriétaire.</p>
+<button class="primary">Créer la liste</button></form></details>
+<details id="shareCode"><summary>Mon identifiant de partage</summary>
+<p>Communique-le uniquement à la personne qui doit t’inviter.</p>
+<label>Identifiant<input id="memberCode" readonly></label>
+<button id="copyMember">Copier</button><span id="copyStatus" role="status"></span></details>
+</section>
+<section class="plBox musicDetail" aria-label="Contenu de la playlist">
+<p id="sharedStatus" role="status"></p><div id="listDetail"></div>
+</section></div></section>
+</main>
+<script type="application/x-supra" data-supra="/demo/static/navigation.js"></script><script type="application/x-supra" data-supra="/demo/static/playlists.js"></script>
+<script type="application/x-supra" data-supra="/demo/static/radio-ui.js"></script>
+</html>

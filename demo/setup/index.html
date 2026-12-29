@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><meta name="robots" content="noindex"><script src="/demo/simulation.js"></script><link rel="stylesheet" href="/demo/banner.css"><script src="/demo/static/language.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/demo/static/favicon.svg">
+<title>SupraBox · Premiers pas</title>
+<link rel="stylesheet" href="/demo/static/style.css">
+<link rel="stylesheet" href="/demo/static/library.css"><link rel="stylesheet" href="/demo/static/maintenance.css"><link rel="stylesheet" href="/demo/static/setup.css"><link rel="stylesheet" href="/demo/static/operating-profile.css"><header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#c6f885"/><path d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v5" stroke="#14271f" stroke-width="2.8" stroke-linecap="round"/></svg> SupraBox</div><nav class="sections" aria-label="Sections"><a href="/demo/library/">Bibliothèque</a><a href="/demo/playlists/">Playlists</a><a href="/demo/discovery/">Découverte</a><a href="/demo/traitement/">Traitement</a><a href="/demo/settings/" aria-current="page">Paramètres</a></nav><div class="live" id="live">Connexion…</div><button type="button" class="themeToggle" aria-label="Activer le thème clair" title="Thème clair">☼</button></div></header>
+<div id="feedback" class="wrap error" role="alert"></div>
+<main id="overview" class="wrap">
+<nav class="subnav" aria-label="Paramètres"><a href="/demo/settings/" id="configLink" aria-current="page">Configuration</a><a href="/demo/settings/?section=integrations" id="integrationsLink">Intégrations</a><a href="/demo/settings/?section=extensions" id="extensionsLink">Extensions</a><a href="/demo/settings/?section=metadata" id="metadataLink">Métadonnées</a><a href="/demo/settings/?section=intelligence" id="intelligenceLink">Intelligence musicale</a><a href="/demo/settings/?section=schedule">Planification</a><a href="/demo/storage/">Stockage</a><a href="/demo/performance/">Performances</a><a href="/demo/users/">Utilisateurs et accès</a></nav>
+<div id="welcome">
+<h1>Premiers pas avec SupraBox</h1>
+<ol id="steps" aria-label="Progression"><li>Stockage</li><li>Écoute</li><li>Validation</li></ol>
+<form class="box" id="guide" hidden>
+<section>
+<h2 tabindex="-1">Vérifie tes dossiers</h2>
+<p>SupraBox vérifie les accès sans créer de fichier. La lecture seule suffit pour explorer une collection.</p>
+<dl id="mounts"></dl>
+<p id="rights"></p>
+<a href="/demo/storage/">Voir les droits et l’espace disponible →</a>
+</section>
+<section hidden>
+<div id="operatingProfile" hidden></div>
+<h2 tabindex="-1">Prépare tes copies d’écoute</h2>
+<p>Les originaux sont archivés en FLAC. Ces choix s’appliquent aux prochaines préparations, sans convertir les albums existants.</p>
+<div class="choices">
+<label>Format<select name="DELIVERY_FORMAT"><option value="opus">Opus · débit variable</option><option value="mp3">MP3 · débit constant</option></select></label>
+<label>Débit Opus en kbit/s<input name="OPUS_KBPS" required type="number" min="96" max="320"></label>
+<label>Débit MP3 en kbit/s<select name="MP3_KBPS"><option>192</option><option>256</option><option>320</option></select></label>
+<label>Stabilisation en secondes<input name="STABILITY" required type="number" min="0" max="86400"></label>
+<label>Thème par défaut<select name="THEME"><option value="auto">Automatique</option><option value="dark">Sombre</option><option value="light">Clair</option></select></label>
+</div>
+<p id="formatHint"></p><p>Le délai de stabilisation laisse le temps à la copie de se terminer. Garde 180 secondes si tu déposes des albums sur un partage réseau.</p>
+</section>
+<section hidden>
+<h2 tabindex="-1">Vérifie avant d’enregistrer</h2>
+<dl id="summary"></dl>
+<p id="automatic"></p><p>Les autorisations des dossiers, les comptes et les intégrations restent inchangés.</p>
+</section>
+<footer><button id="prev" type="button">Retour</button><button id="next" class="primary" type="submit">Continuer</button></footer>
+</form>
+<section class="box" id="done" hidden>
+<h2 tabindex="-1">Configuration enregistrée</h2>
+<p>Tu as déjà des albums ? L’indexation parcourt les archives et la bibliothèque d’écoute sans modifier tes fichiers. Tu peux suivre son avancement sur le tableau de bord.</p>
+<button type="button" class="primary" id="startIndex">Indexer ma bibliothèque</button>
+<p><a href="/">Tableau de bord →</a><span id="setupImport"> · <a href="/demo/traitement/">Importer un album →</a></span></p>
+<h3>Pour aller plus loin</h3>
+<p><a href="/demo/settings/?section=integrations">Connecter Jellyfin</a> pour signaler les nouveaux albums et proposer la connexion personnelle aux playlists.</p>
+<p><a href="/demo/users/">Créer un compte utilisateur</a> pour écouter sans droits d’administration.</p>
+</section>
+<p role="status" id="noticeSetup">Vérification des dossiers…</p>
+<button type="button" id="retrySetup" hidden>Réessayer</button>
+<a id="later" href="/">Plus tard, sans enregistrer</a>
+</div></main>
+<script type="application/x-supra" data-supra="/demo/static/navigation.js"></script><script type="application/x-supra" data-supra="/demo/static/operating-profile.js"></script><script type="application/x-supra" data-supra="/demo/static/setup.js"></script></html>

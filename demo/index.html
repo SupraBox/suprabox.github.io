@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><meta name="robots" content="noindex"><script src="/demo/simulation.js"></script><link rel="stylesheet" href="/demo/banner.css"><script src="/demo/static/language.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupraBox</title>
+
+<link rel="apple-touch-icon" href="/demo/static/icon-180.png">
+<meta name="theme-color" content="#14271f">
+
+<link rel="icon" href="/demo/static/favicon.svg">
+<link rel="stylesheet" href="/demo/static/style.css"><link rel="stylesheet" href="/demo/static/player.css">
+<link rel="stylesheet" href="/demo/static/eq-ui.css">
+<link rel="stylesheet" href="/demo/static/session-view.css"><body><iframe title="SupraBox" id="screen"></iframe>
+<section id="dock" hidden aria-label="Lecteur">
+<div id="playerHeader" hidden>
+<button id="returnPage" title="Retour à la page (Échap)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Retour à SupraBox</button>
+<span id="playerState"></span>
+<button id="detach" title="Détacher le lecteur" aria-label="Détacher le lecteur"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H4v15h15v-6M13 3h8v8M21 3l-10 10"/></svg><span>Détacher</span></button>
+</div>
+<div class="playerMain">
+<div class="playerBar">
+<div id="playing"><div class="sleeve"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><img id="artwork" alt="" hidden>
+<button id="compact" aria-label="Mode compact, afficher uniquement le lecteur" title="Mode compact"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></button></div>
+<div class="now"><div class="heartLine"><a id="track"></a><button type="button" id="nowHeart" hidden></button></div><div class="byline"><a id="artist"></a><a id="recordName"></a></div><button id="versePeek" hidden title="Afficher toutes les paroles"></button><button id="audioSummary" aria-expanded="false" aria-controls="soundPanel" aria-label="Réglages audio" aria-describedby="source"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span id="source" role="status"></span><span id="shortSource" aria-hidden="true"></span></button></div></div>
+<div class="timeline"><span id="elapsed">0:00</span><div id="seek">
+<svg id="wave" aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none" hidden>
+<defs><clipPath id="heard"><rect id="playedWidth" width="0" height="100"/></clipPath></defs>
+<path id="peaks"/><use href="#peaks" clip-path="url(#heard)"/>
+</svg><input id="time" aria-label="Position" type="range" min="0" max="1" step=".1" value="0"></div><span id="duration">–:––</span><span id="clock" hidden></span></div>
+<div class="playerControls">
+<div class="transport">
+<button id="prev" aria-label="Piste précédente" title="Piste précédente"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" d="M19 5 8 12l11 7zM5 5v14"/></svg></button>
+<span class="playFace"><button id="play">Lecture</button><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path class="triangle" fill="currentColor" d="M7 4v16l13-8z"/><path class="pauseIcon" stroke-width="4" d="M8 5v14m8-14v14"/><path class="retryIcon" d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></span>
+<button id="next" aria-label="Piste suivante" title="Piste suivante"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" d="M5 5l11 7-11 7zM19 5v14"/></svg></button>
+</div>
+<div class="playerActions"><button id="stopPlayback" hidden title="Arrêter la lecture et conserver la file" aria-label="Arrêter la lecture et conserver la file"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></svg><span>Arrêter</span></button>
+<button hidden id="output" aria-haspopup="dialog" aria-expanded="false" aria-controls="outputs"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 9V5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><circle cx="3" cy="20" r="1" fill="currentColor" stroke="none"/></svg><span id="targetName">Cet appareil</span></button>
+<button id="openSolo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+<button id="expand" aria-controls="panel" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path class="listIcon" d="M3 5h18M3 12h10M3 19h8M17 11v9l5-4Z"/><path class="collapseIcon" d="m5 9 7 7 7-7"/></svg><span id="queueLabel"></span><svg class="raise" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 15 7-7 7 7"/></svg></button>
+<button id="headerShortcut"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+</div></div>
+</div>
+<div id="windowNotice" role="status"></div>
+<div id="castStatus" role="status"></div>
+<div id="panel" hidden>
+<section class="queuePanel"><div class="queueHead"><h2><button id="showQueue" aria-pressed="true" aria-controls="queue" aria-label="File de lecture">File</button></h2>
+<button id="showLyrics" aria-pressed="false" aria-controls="verseLines">Paroles</button>
+<div class="timing" id="lyricsTiming" hidden>
+<button id="earlier" aria-label="Avancer les paroles de 200 millisecondes">−</button>
+<button id="offset" title="Remettre le décalage à zéro">0 s</button>
+<button id="later" aria-label="Retarder les paroles de 200 millisecondes">+</button></div>
+<button id="random" aria-label="Mélanger la suite" title="Mélanger la suite"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 5-4m4-6q2-2 4-2h3m-3-3 3 3-3 3"/></svg><span>Mélanger la suite</span></button>
+<button id="clearQueue" aria-haspopup="dialog" aria-controls="clearDialog">Vider la file…</button></div><div id="queue"></div>
+<div id="verseLines" class="verseLines" hidden aria-label="Paroles synchronisées"></div>
+<div class="queueFooter">
+<button id="continuous" hidden aria-pressed="false" aria-label="Lecture continue après l’album"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 12C9 8 8 7 6 7a5 5 0 0 0 0 10c4 0 8-10 12-10a5 5 0 0 1 0 10c-2 0-3-1-6-5Z"/></svg></button>
+<label class="resumeOption" title="Sur ce navigateur, retrouve ta file et ta position à la réouverture, sans lancer la lecture."><input type="checkbox" id="resumeQueue" aria-label="Mémoriser la file et la position"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path fill-rule="evenodd" d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5z M10 7v6l5-3z"/></svg></label>
+<button id="transitions" aria-label="Enchaînement des pistes" title="Fondu et gain automatique" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span>Fondu</span></button>
+<button id="detachBar" title="Détacher le lecteur" aria-label="Détacher le lecteur"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H4v15h15v-6M13 3h8v8M21 3l-10 10"/></svg></button></div>
+<small id="resumeStatus" role="status"></small></section>
+<section hidden id="soundPanel" class="soundPanel" aria-label="Réglages audio">
+<div id="audioSettings">
+<div class="soundHead"><h2>Réglages audio</h2><button id="signalClose" aria-label="Fermer">×</button></div>
+<div class="sourceLine"><div><b>Source</b><small id="sourceRoot"></small></div>
+<div id="format" role="group" aria-label="Source audio"></div></div>
+<form class="gainLine">
+<div><button type="button" id="gainHelp" aria-label="Comprendre ReplayGain" aria-haspopup="dialog" aria-controls="gainInfo">ReplayGain<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg></button>
+<span id="gain" role="status"></span></div>
+<fieldset id="rg" aria-label="ReplayGain" aria-describedby="gain">
+<label><input type="radio" name="gainMode" value="off" checked>Désactivé</label>
+<label><input type="radio" name="gainMode" value="track">Piste</label>
+<label><input type="radio" name="gainMode" value="album">Album</label>
+</fieldset>
+</form>
+<button id="trial" aria-controls="blind" aria-label="A/B · Test à l’aveugle"><span>Test à l’aveugle</span><small>A/B</small></button>
+<h3 id="signalPath" hidden>Trajet du signal</h3>
+<ol id="signalSteps" aria-labelledby="signalPath"></ol></div>
+<div id="blind" hidden>
+<div class="testHead"><h2>Test à l’aveugle</h2><button id="leaveTest">Quitter</button></div>
+<div id="listenRow" role="group" aria-label="Écouter une version"><span>Écouter</span>
+<button id="listenA" aria-label="Écouter A">A</button><button id="listenB" aria-label="Écouter B">B</button><button id="x" aria-label="Écouter X">X</button></div>
+<div id="guessRow" role="group" aria-label="Identifier X"><span>X correspond à…</span>
+<button id="guessA" aria-label="X correspond à A">A</button><button id="guessB" aria-label="X correspond à B">B</button></div>
+<span id="answer" role="status"></span>
+<button id="retryTest" hidden>Recommencer</button>
+</div>
+<span id="testError" role="status"></span>
+</section></div>
+</div></section>
+<dialog id="transitionDialog" aria-labelledby="transitionTitle">
+<form method="dialog">
+<h2 id="transitionTitle">Réglages de lecture</h2>
+<label for="localFormat">Format préféré sur ce navigateur</label>
+<select id="localFormat" aria-describedby="formatHint"><option value="FLAC">FLAC</option><option value="Opus">Opus</option><option value="MP3">MP3</option></select>
+<p id="formatHint">Dès la prochaine piste, si disponible. Les boutons du lecteur changent uniquement la piste en cours.</p>
+<label for="fadeSeconds">Fondu entre deux pistes <output id="fadeLabel" for="fadeSeconds"></output></label>
+<input id="fadeSeconds" type="range" min="0" max="12" step="1" value="0">
+<label><input type="checkbox" id="autoGain"> Gain automatique</label>
+<p id="transitionNote">Le fondu est enregistré sur ton profil pour la lecture locale.</p>
+<p id="fadeError" role="alert" hidden></p>
+<div class="line"><button value="cancel">Annuler</button><button class="primary" id="saveTransitions" value="save">Appliquer</button></div>
+</form>
+</dialog>
+<template id="remoteTemplate">
+<main class="miniPlayer" aria-label="Télécommande SupraBox">
+<div class="miniTitle"><canvas id="miniCover" width="144" height="144" aria-hidden="true" hidden></canvas><div><strong><a id="miniTrack"></a></strong><span><a id="miniArtist"></a><a id="miniAlbum"></a></span></div>
+<button id="miniClose" title="Fermer la fenêtre et continuer dans SupraBox" aria-label="Fermer la fenêtre">×</button></div>
+<div class="miniTime"><span id="miniElapsed"></span><input id="miniTime" type="range" aria-label="Position" step="0.1" min="0"><span id="miniDuration"></span></div>
+<div class="miniControls">
+<button id="miniPrev" aria-label="Piste précédente"></button><button id="miniPlay"></button><button id="miniNext" aria-label="Piste suivante"></button>
+<button id="miniStop" aria-label="Arrêter sans vider la file"></button>
+<button id="miniLyrics" aria-controls="miniVerse" aria-expanded="false">Paroles</button>
+</div>
+<section id="miniVerse" hidden aria-label="Paroles synchronisées">
+<div id="miniLines" class="verseLines"></div>
+<div class="timing"><button id="miniEarlier" aria-label="Avancer les paroles de 200 millisecondes">−</button>
+<button id="miniOffset" title="Remettre le décalage à zéro"></button>
+<button id="miniLater" aria-label="Retarder les paroles de 200 millisecondes">+</button></div>
+</section>
+</main>
+</template>
+<dialog id="gainInfo" aria-labelledby="gainTitle">
+<h2 id="gainTitle">ReplayGain</h2>
+<p id="gainCurrent"></p>
+<p><strong>Piste</strong> ajuste chaque morceau séparément pour limiter les écarts de volume entre les titres.</p>
+<p><strong>Album</strong> applique une correction commune pour préserver les différences de volume voulues sur le disque.</p>
+<p>Sans données utilisables, le volume reste inchangé. En DLNA, SupraBox ne corrige pas le volume et ne connaît pas le réglage du récepteur.</p>
+<form method="dialog"><button autofocus>Fermer</button></form>
+</dialog>
+<dialog id="clearDialog" aria-labelledby="clearTitle" aria-describedby="clearInfo">
+<h2 id="clearTitle">Arrêter et vider la file ?</h2>
+<p id="clearInfo"></p>
+<div class="line"><button autofocus id="keepQueue">Annuler</button><button id="close">Arrêter et vider la file</button></div>
+</dialog>
+<dialog id="outputs" aria-labelledby="outputTitle">
+<div class="castHead"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 9V5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><circle cx="3" cy="20" r="1" fill="currentColor" stroke="none"/></svg><h2 id="outputTitle">Diffuser sur un appareil</h2><button id="dismiss" aria-label="Fermer les sorties" autofocus>×</button></div>
+<div class="castBody"><section id="browserRemote"></section><section id="dlnaDevices" hidden><h3>DLNA</h3>
+<div class="castSearch"><span id="discovery" role="status"></span><button id="find">Relancer</button></div>
+<progress id="searchProgress" aria-label="Recherche DLNA" hidden></progress>
+<fieldset id="devices"><legend>Choisir un appareil</legend></fieldset>
+<details id="advanced"><summary>Options avancées · URL et format</summary>
+<form id="manualForm"><label for="description">URL de description UPnP</label>
+<div class="line"><input id="description" type="url" required placeholder="http://192.168.1.20/device.xml"><button id="manual">Ajouter</button></div></form>
+<label for="profile">Format DLNA</label>
+<select id="profile"><option value="auto">Automatique · priorité au direct</option><option value="native">Original uniquement</option><option value="mp3">MP3 · 320 kb/s</option><option value="wma">WMA · 192 kb/s si compatible</option></select>
+<p>Conversion temporaire limitée à 30 min par piste. Le récepteur gère ReplayGain. Garde cet onglet ouvert pour lire la suite.</p>
+</details></section>
+</div>
+<div class="castFoot"><p id="switchHint"></p><button id="applyOutput" class="primary">Lire sur cet appareil</button>
+<button id="halt" hidden>Arrêter sans vider la file</button></div>
+</dialog><script type="application/x-supra" data-supra="/demo/static/hearts.js"></script><script type="application/x-supra" data-supra="/demo/static/eq-audio.js"></script><script type="application/x-supra" data-supra="/demo/static/player.js"></script><script type="application/x-supra" data-supra="/demo/static/signal.js"></script><script type="application/x-supra" data-supra="/demo/static/dlna.js"></script><script type="application/x-supra" data-supra="/demo/static/player-resume.js"></script><script type="application/x-supra" data-supra="/demo/static/player-access.js"></script><script type="application/x-supra" data-supra="/demo/static/radio-player.js"></script><script type="application/x-supra" data-supra="/demo/static/listen-history.js"></script><script type="application/x-supra" data-supra="/demo/static/player-tools.js"></script><script type="application/x-supra" data-supra="/demo/static/equalizer.js"></script><script type="application/x-supra" data-supra="/demo/static/eq-ui.js"></script><script type="application/x-supra" data-supra="/demo/static/session-queue.js"></script><script type="application/x-supra" data-supra="/demo/static/session-view.js"></script><script type="application/x-supra" data-supra="/demo/static/shared-output.js"></script><script type="application/x-supra" data-supra="/demo/static/browser-remote.js"></script></body></html>

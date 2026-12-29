@@ -1,0 +1,29 @@
+.tagDiff{--positive:#c6f885;--negative:#ffafa2;--focus:#ffda99;overflow-wrap:anywhere;min-width:0;margin-block:16px}
+body[data-theme="light"] .tagDiff{--positive:#216236;--negative:#972e21;--focus:#77400d}
+body .tagDiff p.diffWarning{border-left:3px solid currentColor;padding:9px 12px;color:var(--focus);background:#d3963117}
+.diffFilters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.diffFilters button{padding:7px 10px;font-size:13px}
+.tagDiff .diffFilters button[aria-pressed=true]{color:var(--positive);border-color:currentColor;background:#80ae791a}
+.diffRow{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,2fr));gap:14px;padding:10px 8px;border-top:1px solid #84968f55;font-size:14px}
+.diffRow>div{min-width:0;white-space:pre-wrap}
+.diffRow [data-label]>div+div{margin-top:5px;border-top:1px dotted #84968f80;padding-top:5px}
+.diffHead{margin-top:10px;background:#819c901a;font-weight:600}
+.diffState,.diffHead{font-size:13px}
+.tagDiff [data-kind=remove] .diffState{color:var(--negative)}
+.tagDiff [data-kind=add] .diffState{color:var(--positive)}
+.tagDiff [data-kind=change] .diffState{color:var(--focus)}
+@media(max-width:700px){
+ .diffHead{display:none}
+ .diffRow[data-kind]{grid-template-columns:minmax(0,1fr);gap:7px;padding-inline:0}
+ .diffRow>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+ .diffRow [data-label]:before{content:attr(data-label);display:block;font-weight:600;font-size:12px}
+}
+.metaDelta[data-level=typo]{--change:#b9ef94;--tint:#25432d}
+.metaDelta[data-level=edit]{--change:#ffce89;--tint:#50351b}
+.metaDelta[data-level=check]{--change:#ffb6b2;--tint:#56292e}
+body[data-theme=light] .metaDelta[data-level=typo]{--change:#17562b;--tint:#d8f1db}
+body[data-theme=light] .metaDelta[data-level=edit]{--change:#7e3b00;--tint:#ffe5bd}
+body[data-theme=light] .metaDelta[data-level=check]{--change:#931c2a;--tint:#ffdedf}
+.metaDelta{white-space:pre-wrap;overflow-wrap:anywhere}
+:is(#correct,#review) .metaDelta :is(ins,del){color:var(--change);background:var(--tint);opacity:1;font-weight:650;text-decoration:underline;text-underline-offset:3px;border-radius:2px}
+:is(#correct,#review) .metaDelta del{text-decoration-style:dashed}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f84b23"/><stop offset=".7" stop-color="#ffb479"/><stop offset="1" stop-color="#ffe2a1"/></linearGradient>
+<linearGradient id="sea" x2=".2" y2="1"><stop stop-color="#70b5b4"/><stop offset="1" stop-color="#002433"/></linearGradient>
+<filter id="grain"><feTurbulence baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h500v314H0z"/>
+<circle cx="301" cy="219" r="95" fill="#ffe5ab"/>
+<path fill="#cd563c" d="M0 250l130-40 23 10 39 5 79 42 79 5 150-94v130H0"/>
+<path fill="#67414b" d="M0 225l170 50 68-4 86 13 40-28 30-7 58-43 48 1v98H0"/>
+<path fill="url(#sea)" d="M0 288h500v212H0z"/>
+<path fill="#153b47" d="M0 189l45 2 17 20 24 6 48 29 39 5 34 29 70 17H0M500 208l-28 8-69 61-52 17h149"/>
+<path fill="#ffd7a0" d="M240 295h122l-76 6 51 3-81 4 100 8-90 4 60 7-30 6 96 6-154 1 77-6-88-8 67-5-62-6 68-7-30-6zM172 354l176-8-30 7 59 3-131 6 12 7-49-2 76-12z"/>
+<path fill="#08252e" d="M0 246l91 46 41 35 50 11-68 5 98 20-30 17 135 15-30 29 213 73v3H0M500 284l-55 22-10 23-63 13 128 9"/>
+<path fill="#00181f" d="M500 346l-47 4-31 34-51 9-53 40-130 21-10 46h322"/>
+<path filter="url(#grain)" opacity=".32" d="M0 0h500v500H0z"/>
+<g fill="#ffefcd" font-family="Georgia,serif"><text x="26" y="95" font-size="90" letter-spacing="-6">Rivage</text><text x="34" y="131" font-family="Arial" font-size="17" letter-spacing="8">ALBA SOLA</text></g></svg>

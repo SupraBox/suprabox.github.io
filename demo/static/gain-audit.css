@@ -1,0 +1,7 @@
+#gainPanel{overflow-wrap:anywhere}
+#gainPanel>summary{font-size:20px;font-weight:650;letter-spacing:-.4px}
+#gainPanel[open]>summary,#gainPanel .historyActions,#gainPanel details{margin-block:12px}
+#gainPanel .historyActions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#gainRows{max-height:55vh;overflow:auto}
+#gainRows article{padding-block:12px;border-bottom:1px solid #80808050}
+#gainRows article p{margin-block:8px}

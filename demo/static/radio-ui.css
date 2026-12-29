@@ -1,0 +1,45 @@
+#musicViews{gap:clamp(14px,4vw,30px);padding-top:6px}
+#musicViews button{cursor:pointer}
+:is(#radio,#shared) .plBox{margin:0}
+:is(#radio,#shared) .plBox h2{margin:0}
+:is(#radio,#shared) .plBox p:not(:empty){margin:8px 0}
+:is(#radio,#shared) form{margin-block:14px}
+:is(#radio,#shared) summary{cursor:pointer;color:var(--plAccent);padding-block:12px;min-height:44px;font-weight:600}
+:is(#radio,#shared) details{border-top:1px solid var(--edge);margin-top:12px}
+:is(#radio,#shared) button:not(.primary){background:transparent;color:inherit;border:1px solid var(--edge)}
+:is(#radio,#shared) button:not(.primary):is(:hover,[aria-pressed=true]){
+ background:var(--plWash);color:var(--plAccent);border-color:var(--plAccent)
+}
+:is(#radio,#shared) button[aria-pressed=true]{box-shadow:inset 3px 0 var(--plAccent)}
+:is(#radio,#shared) button.remove{color:#ffb6a2}
+body[data-theme=light] :is(#radio,#shared) button.remove{color:#962c20}
+:is(#radio,#shared) :is(input,select){min-width:0}
+:is(#radio,#shared) .musicDetail{container-type:inline-size}
+.musicHeading,.musicRow,.musicButtons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.musicHeading{justify-content:space-between}
+.musicRow{padding-block:12px;border-top:1px solid var(--edge)}
+.musicRow>div:first-child{flex:1;min-width:min(100%,150px)}
+.musicRow strong,.musicRow span,#listIndex span{display:block}
+.musicRow span,#listIndex span{font-size:13px;color:var(--muted)}
+.musicRow .reason{color:var(--plAccent);margin-top:4px}
+.musicButtons{gap:6px}
+.musicRow .musicButtons button{font-size:13px;padding:6px 9px}
+.musicRow .listen{min-width:44px;color:var(--plAccent)}
+#radioMatches,#listIndex{display:grid;gap:7px;margin:12px 0;max-height:46dvh;overflow:auto;scrollbar-width:thin;padding:3px}
+#radioMatches:empty{display:none}
+#radioMatches button,#listIndex button,#forYou{text-align:left;width:100%;min-width:0}
+#memberCode{font-family:monospace}
+#copyStatus{font-size:13px;padding-inline:8px}
+#sharedStatus:empty{display:none}
+#sharedStatus:not(:empty){padding:10px;border-left:3px solid var(--plAccent);background:var(--plWash)}
+#shared h3{margin:20px 0 8px;font-size:16px}
+#shared .memberKey{font-family:monospace;font-size:12px}
+#shared .listExit{border-top:1px solid var(--edge);margin-top:18px;padding-top:16px}
+#shared .listExit button{font-size:13px}
+#shared #inviteRole{width:100%}
+@container(max-width:430px){
+ .musicRow>div:first-child{flex-basis:100%}
+ .musicRow .musicButtons{width:100%}
+}
+#musicViews button{min-width:48px;padding-inline:5px}
+#radioMatches,#listIndex{grid-template-columns:minmax(0,1fr)}

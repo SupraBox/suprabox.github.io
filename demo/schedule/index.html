@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><meta name="robots" content="noindex"><script src="/demo/simulation.js"></script><link rel="stylesheet" href="/demo/banner.css"><script src="/demo/static/language.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/demo/static/favicon.svg">
+<title>SupraBox · Planification</title>
+<link rel="stylesheet" href="/demo/static/style.css">
+<link rel="stylesheet" href="/demo/static/library.css"><link rel="stylesheet" href="/demo/static/maintenance.css"><link rel="stylesheet" href="/demo/static/storage.css"><link rel="stylesheet" href="/demo/static/admin-beta.css"><header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#c6f885"/><path d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v5" stroke="#14271f" stroke-width="2.8" stroke-linecap="round"/></svg> SupraBox</div><nav class="sections" aria-label="Sections"><a href="/demo/library/">Bibliothèque</a><a href="/demo/playlists/">Playlists</a><a href="/demo/discovery/">Découverte</a><a href="/demo/traitement/">Traitement</a><a href="/demo/settings/" class="selected">Paramètres</a></nav><div class="live" id="live">Connexion…</div><button type="button" class="themeToggle" aria-label="Activer le thème clair" title="Thème clair">☼</button></div></header>
+<div id="feedback" class="wrap error" role="alert"></div>
+<main id="overview" class="wrap">
+<nav class="subnav" aria-label="Paramètres"><a href="/demo/settings/">Configuration</a><a href="/demo/settings/?section=integrations">Intégrations</a><a href="/demo/settings/?section=extensions" id="extensionsLink">Extensions</a><a href="/demo/settings/?section=metadata">Métadonnées</a><a href="/demo/settings/?section=intelligence">Intelligence musicale</a><a href="/demo/settings/?section=schedule" aria-current="page">Planification</a><a href="/demo/storage/">Stockage</a><a href="/demo/performance/">Performances</a><a href="/demo/users/">Utilisateurs et accès</a></nav>
+<section class="hero"><h1>Planification</h1></section>
+<section class="box" id="scheduleBox">
+<p>Ces contrôles actualisent les données de SupraBox sans modifier les fichiers audio. Si la bibliothèque est occupée, le traitement attend son tour.</p>
+<div id="audioCheck">
+<div><h2>Analyse audio</h2><p id="audioHelp"></p><strong id="audioMessage" role="status"></strong>
+<progress id="audioBar" hidden></progress></div>
+<button type="button" id="measure" disabled>…</button>
+</div>
+<p id="scheduleNotice" role="status"></p><div id="scheduleRows"></div>
+<button type="button" id="scheduleReload">Actualiser les horaires</button>
+</section>
+</main><script type="application/x-supra" data-supra="/demo/static/navigation.js"></script><script type="application/x-supra" data-supra="/demo/static/admin-beta.js"></script></html>

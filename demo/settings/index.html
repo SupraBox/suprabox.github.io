@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><meta name="robots" content="noindex"><script src="/demo/simulation.js"></script><link rel="stylesheet" href="/demo/banner.css"><script src="/demo/static/language.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/demo/static/favicon.svg">
+<title>SupraBox · Paramètres</title>
+<link rel="stylesheet" href="/demo/static/style.css">
+<link rel="stylesheet" href="/demo/static/library.css"><link rel="stylesheet" href="/demo/static/maintenance.css"><link rel="stylesheet" href="/demo/static/settings.css"><link rel="stylesheet" href="/demo/static/integrations.css"><link rel="stylesheet" href="/demo/static/operating-profile.css"><header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#c6f885"/><path d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v5" stroke="#14271f" stroke-width="2.8" stroke-linecap="round"/></svg> SupraBox</div><nav class="sections" aria-label="Sections"><a href="/demo/library/">Bibliothèque</a><a href="/demo/playlists/">Playlists</a><a href="/demo/discovery/">Découverte</a><a href="/demo/traitement/">Traitement</a><a href="/demo/settings/" aria-current="page">Paramètres</a></nav><div class="live" id="live">Connexion…</div><button type="button" class="themeToggle" aria-label="Activer le thème clair" title="Thème clair">☼</button></div></header>
+<div id="feedback" class="wrap error" role="alert"></div>
+<main id="overview" class="wrap">
+<nav class="subnav" aria-label="Paramètres"><a href="/demo/settings/" id="configLink">Configuration</a><a href="/demo/settings/?section=integrations" id="integrationsLink">Intégrations</a><a href="/demo/settings/?section=extensions" id="extensionsLink">Extensions</a><a href="/demo/settings/?section=metadata" id="metadataLink">Métadonnées</a><a href="/demo/settings/?section=intelligence" id="intelligenceLink">Intelligence musicale</a><a href="/demo/settings/?section=schedule">Planification</a><a href="/demo/storage/">Stockage</a><a href="/demo/performance/">Performances</a><a href="/demo/users/">Utilisateurs et accès</a></nav>
+<section class="hero"><div><small>SUPRABOX &nbsp; / &nbsp; 1.3.3</small><h1>Paramètres</h1><p>Les réglages enregistrés dans /state sont conservés lors des mises à jour.</p><a id="openSetup" href="/demo/settings/?section=setup">Assistant de première utilisation →</a></div></section>
+<div id="operatingProfile" hidden></div>
+<section id="integrationHub" hidden aria-labelledby="hubTitle">
+<div class="hubTools">
+<div id="hubFilters" role="group"></div>
+<div class="hubQuery"><input id="hubSearch" type="search" autocomplete="off" maxlength="160" aria-controls="hubCards">
+<select id="hubOrigin" aria-controls="hubCards"></select></div>
+</div>
+<div id="hubResult" role="status" aria-atomic="true"></div>
+<div id="hubCards"></div>
+<div id="hubEmpty" hidden><p></p><button type="button"></button></div>
+<div id="hubLinks"></div>
+</section>
+<section class="box" id="transportPanel" hidden aria-labelledby="transportTitle">
+<h2 id="transportTitle">HTTPS et proxy de confiance</h2>
+<p id="transportStatus" role="status"></p>
+<p id="transportAdvice"></p>
+<details><summary>Vérifier la configuration du proxy</summary>
+<p>Ouvre cette page depuis l’adresse HTTPS habituelle. Si un proxy termine la connexion HTTPS, indique dans <code>TRUSTED_PROXY</code> son adresse IP exacte vue par le conteneur. En accès direct, laisse ce réglage vide.</p>
+<p>Le proxy doit limiter les hôtes acceptés, conserver <code>Host</code> et remplacer <code>X-Forwarded-Proto</code> par le protocole reçu. Après modification, recrée le conteneur et recharge cette page.</p>
+<p>Ce contrôle concerne la requête actuelle. Il ne vérifie ni le certificat ni la configuration d’Authelia.</p></details>
+</section>
+<section class="box" id="chartExtensions" hidden aria-labelledby="extensionsTitle">
+<h2 id="extensionsTitle">Ajouter une extension</h2>
+<div class="actions"><button type="button" id="githubMode">GitHub</button><button type="button" id="zipMode">ZIP</button></div>
+<div id="githubFields">
+<div class="configFields"><label>Dépôt GitHub<input type="text" id="packageRepo" placeholder="https://github.com/owner/repository" autocomplete="off"></label>
+<label>Jeton de lecture pour un dépôt privé<input type="password" id="packageKey" autocomplete="new-password" spellcheck="false"></label></div>
+<p>Ce jeton sert une seule fois. Après installation, ouvre « Jeton GitHub » sur l’extension pour en conserver un chiffré via HTTPS.</p>
+<p id="packageHttp" hidden>Page HTTP. Préfère le ZIP sur un réseau non sécurisé. Limite le jeton à ce dépôt en lecture seule.</p>
+</div>
+<div id="zipFields" hidden><label>Archive ZIP contenant suprabox.json<input type="file" id="packageZip" accept=".zip,application/zip"></label></div>
+<button type="button" id="readPackage">Vérifier l’extension</button>
+<article hidden id="packagePreview"></article>
+<p id="extensionStatus" role="status"></p>
+<div class="extensionHeading"><h3>Disponibles</h3><button type="button" id="detectExtensions">Relancer la détection</button></div>
+<div id="extensionCatalog"></div>
+
+<h3>Installées</h3>
+<div id="extensionList"></div>
+<details id="manualExtension"><summary>Ajouter un service externe</summary>
+<p>Utilise une clé dédiée et une adresse HTTPS publique. L’accès HTTP en clair exige un service Docker explicitement autorisé sur un réseau privé de confiance. L’activation est manuelle.</p>
+<form id="extensionForm">
+<div class="configFields"><label>Adresse du service<input type="url" required id="extensionUrl" placeholder="https://charts.example.org" autocomplete="off"></label>
+<label>Clé de l’extension<input type="password" id="extensionToken" required maxlength="2048" autocomplete="new-password"></label></div>
+<div class="actions"><button type="submit">Tester le fournisseur</button><button type="button" class="primary" id="installExtension" disabled>Ajouter l’extension</button></div>
+</form>
+</details></section>
+<section class="box" hidden id="jellyPanel"><form id="jellyConfig" hidden>
+<h2>Connexion Jellyfin</h2>
+<p>Relie SupraBox à ton serveur pour retrouver ses utilisateurs et signaler les changements de bibliothèque. Chaque personne autorise ensuite l’accès à ses écoutes et à ses playlists.</p>
+<div class="configFields">
+<label>Adresse du serveur<input id="jellyUrl" type="url" required placeholder="http://jellyfin:8096" autocomplete="off"><small>Adresse que SupraBox utilise pour joindre Jellyfin.</small></label>
+<label>Clé API<input id="jellyKey" type="password" autocomplete="new-password" maxlength="256"><small>Autorise les requêtes du serveur. Laisse vide pour garder la clé enregistrée.</small></label>
+</div>
+<button type="submit">Tester et charger les utilisateurs</button>
+<fieldset id="jellyUsers" hidden><legend>Profils visibles dans Découverte</legend><div></div></fieldset>
+<p>Chaque profil coché nécessite une connexion personnelle par Quick Connect. La synchronisation des écoutes se lance dans Découverte → Pour toi.</p>
+<div class="actions"><button type="button" class="primary" id="jellySave" disabled>Enregistrer la connexion</button>
+<button type="button" id="jellyClear" hidden>Déconnecter Jellyfin</button></div>
+<p role="status" id="jellyStatus"></p></form>
+<h3>Notifications Jellyfin</h3>
+<p>Signale les fichiers ajoutés, modifiés ou retirés pour que Jellyfin actualise sa bibliothèque. Enregistre cette option et le chemin avec les options Jellyfin en bas de page.</p><div class="configFields">
+<label class="toggle"><input form="preferences" name="JELLYFIN_ENABLED" type="checkbox"> Envoyer les notifications</label>
+<label>Chemin musical dans Jellyfin<input form="preferences" name="JELLYFIN_MUSIC_PATH" required type="text" maxlength="1024" pattern="/.*"><small>Indique le dossier de diffusion tel que Jellyfin le voit, par exemple /data/music.</small></label>
+</div></section>
+<form id="intelligence" class="box" hidden>
+<h2>Configuration d’Ollama</h2>
+<p>Ollama est facultatif. Choisis un modèle déjà installé sur ton réseau privé. SupraBox ne télécharge aucun modèle.</p>
+<label class="toggle"><input id="ollamaEnabled" type="checkbox"> Activer Ollama</label>
+<div class="configFields">
+<label>Adresse du serveur Ollama<input type="url" required id="ollamaUrl" maxlength="300" autocomplete="off" placeholder="http://ollama:11434"><small>Adresse du service qui reçoit les demandes de génération.</small></label>
+<label>Modèle local<select id="ollamaModel"></select><small>Modèle utilisé pour les prochaines suggestions assistées.</small></label>
+</div>
+<div class="actions">
+<button type="button" id="ollamaDiscover">Rechercher les modèles</button>
+<button type="button" id="ollamaTest" disabled>Tester les performances</button>
+<button class="primary" id="ollamaSave">Enregistrer Ollama</button>
+</div>
+<p>Le test envoie un exemple fictif au modèle sélectionné, même si Ollama est désactivé. Le premier essai peut inclure le chargement du modèle.</p>
+<p role="status" id="ollamaStatus"></p></form>
+<section class="box" id="compare" aria-labelledby="compareTitle" hidden>
+<h2 id="compareTitle">Comparer les modèles Ollama</h2>
+<p>Teste jusqu’à trois modèles sur les mêmes demandes fictives, sans changer le modèle utilisé par SupraBox. Le chargement initial peut ralentir le premier essai.</p>
+<form id="compareForm">
+<fieldset id="compareChoices"><legend>Modèles à tester</legend><div id="compareModels"></div></fieldset>
+<p id="compareHint"></p>
+<div class="compareActions">
+<label>Nom de la comparaison<input id="compareLabel" type="text" maxlength="60" placeholder="Ex. Test de rapidité" required></label>
+<button type="button" id="compareDiscover">Charger la liste des modèles</button>
+<button class="primary" id="compareStart" disabled>Lancer la comparaison</button>
+</div></form>
+<div id="compareLive" hidden>
+<div class="compareActions"><strong id="compareProgress" role="status"></strong><button id="compareStop" type="button">Arrêter</button></div>
+<progress id="compareBar" aria-labelledby="compareProgress"></progress>
+<div id="compareCurrent"></div>
+</div>
+<p role="alert" class="error" id="compareError"></p>
+<button type="button" id="compareRetry" hidden>Actualiser le suivi</button>
+<h3>Historique des comparaisons</h3>
+<details><summary>Comparer avec un fichier de référence</summary>
+<label>Ouvrir une série JSON sur cet appareil<input type="file" id="compareFile" accept=".json,application/json"></label>
+<p id="compareFileNote" role="status">La référence reste dans cet onglet et disparaît au rechargement.</p>
+</details>
+<p id="compareEmpty">Chargement…</p>
+<div id="compareHistory" hidden>
+<div class="compareSelectors">
+<label>Avant<select id="compareBefore"></select></label>
+<label>Après<select id="compareAfter"></select></label>
+</div>
+<p id="compareSummary" role="status"></p>
+<div id="compareStats"></div>
+<p class="compareNote">La moyenne inclut le chargement et tous les essais chronométrés, même en échec. La réussite mesure les réponses qui respectent tous les critères. Une réponse structurée peut être inexacte.</p>
+<button type="button" id="compareDownload">Exporter la série sélectionnée en JSON</button>
+<div id="compareDetails"></div>
+</div>
+</section>
+<form id="preferences" hidden>
+<section class="box" id="quickConnect" data-integration><h2>Quick Connect</h2>
+<p>Dans Playlists, valide un code dans Jellyfin pour lier ton compte personnel, transférer tes playlists et synchroniser tes écoutes. Cette option sert uniquement à autoriser la connexion sans HTTPS.</p>
+<p id="localOrigin"></p>
+<label class="toggle"><input name="QUICK_CONNECT_LAN" type="checkbox" aria-describedby="localOrigin lanRisk"> Autoriser Quick Connect en HTTP sur cette adresse locale</label>
+<p id="lanRisk">Par défaut, HTTPS est obligatoire. Sur un réseau HTTP, les identifiants et le cookie de session circulent en clair.</p>
+</section>
+<section class="box"><h2>Traitement des albums</h2>
+<div class="configFields">
+<label>Format de diffusion<select name="DELIVERY_FORMAT"><option value="opus">Opus VBR</option><option value="mp3">MP3 CBR · publication directe</option></select><small>Format des prochaines copies de diffusion. Les albums déjà publiés restent intacts.</small></label>
+<label>MP3 CBR · kbit/s<select name="MP3_KBPS"><option>192</option><option>256</option><option>320</option></select><small>Débit fixe. Une valeur élevée augmente la taille des fichiers.</small></label>
+<label>Opus VBR · kbit/s<input name="OPUS_KBPS" required type="number" min="96" max="320"><small>Débit moyen visé. Opus adapte le débit à chaque passage.</small></label>
+<label>Stabilisation · secondes<input name="STABILITY" required type="number" min="0" max="86400"><small>Temps sans changement avant de traiter une nouvelle source.</small></label>
+<label>Doublons à l’import direct<select name="DUPLICATES"><option value="ask">Demander confirmation</option><option value="better">Remplacer si meilleur et confirmé</option><option value="keep">Toujours conserver les deux</option></select><small>Décide du traitement si un album est déjà présent lors de la publication directe.</small></label>
+<label>Identification AcoustID<select id="acoustid" name="ACOUSTID_MODE"><option value="fallback">En secours</option><option value="always">Systématique</option><option value="off">Désactivée</option></select><small>Identifie les pistes par empreinte audio. En secours, ne consulte AcoustID que si les tags ne suffisent pas.</small></label>
+</div>
+<p>Le débit cible concerne les prochains encodages. Les ZIP complets et les réanalyses manuelles passent en file sans stabilisation.</p>
+<div class="options">
+<label><input type="checkbox" name="AUTO_PUBLISH"><span>Publication automatique<em>Les résultats AcoustID et les choix manuels restent à valider.</em></span></label>
+<label><input type="checkbox" name="DELETE_ZIP_AFTER_EXTRACT"><span>Supprimer les ZIP<em>Après extraction vérifiée, si l’entrée est accessible en écriture.<span id="zipSetting"></span></em></span></label>
+<label><input type="checkbox" name="CLEAN_INPUT"><span>Nettoyer les sources<em>Après publication vérifiée, retirer les FLAC de travail et les annexes des dossiers extraits de ZIP restés intacts.</em></span></label>
+</div></section>
+<section class="box" id="bitrateLimits">
+<h2>Seuils de débit · kb/s</h2>
+<p>Le filtre « Débit insuffisant » signale les pistes strictement sous ces seuils dans la bibliothèque et la maintenance. Les débits inconnus sont ignorés. Enregistrer ne modifie aucun fichier audio.</p>
+<div class="configFields">
+<label>Opus<input name="MIN_OPUS_KBPS" required type="number" min="64" max="320" step="1"></label>
+<label>MP3<input name="MIN_MP3_KBPS" required type="number" min="64" max="320" step="1"></label>
+<label>AAC<input name="MIN_AAC_KBPS" required type="number" min="64" max="320" step="1"></label>
+<label>Vorbis<input name="MIN_VORBIS_KBPS" required type="number" min="64" max="320" step="1"></label>
+<label>WMA<input name="MIN_WMA_KBPS" required type="number" min="64" max="320" step="1"></label>
+</div></section>
+<section class="box">
+<details id="deliveryPanel"><summary>Changer le format des albums existants</summary>
+<p>Enregistre le profil de diffusion avant la simulation. La migration repart des FLAC de la même édition après contrôle acoustique et conserve les fichiers précédents dans /state/delivery. Elle requiert une publication directe.</p>
+<div class="configFields"><label>Album avec archive FLAC<select id="deliveryAlbum"></select></label></div>
+<div class="historyActions"><button type="button" id="deliveryPreview" disabled>Simuler cet album</button></div>
+<p role="status" id="deliveryStatus"></p><div id="deliveryPlan"></div>
+<h3>Sauvegardes de diffusion</h3><div id="deliveryHistory"></div>
+</details></section>
+<section class="box" id="metadata"><h2>Métadonnées</h2>
+<p>Ces choix s’appliquent aux prochains imports et aux nouvelles simulations. Enregistrer ces réglages ne modifie aucun fichier musical.</p>
+<div class="configFields" id="metadataRules"></div>
+<p>Avec la priorité MusicBrainz, une valeur vide peut effacer le champ local. « Conserver si absent » le garde dans ce cas. « Toujours conserver » protège les valeurs locales et permet de compléter les champs vides.</p>
+<p>Les positions et les identifiants suivent l’édition validée. Les gains sont conservés sauf en cas de recalcul. Le retag seul garde les images intégrées. À la conversion ou à la normalisation, la pochette Opus est un JPEG de 1 200 × 1 200 pixels.</p>
+</section>
+<section class="box"><h2>Découverte et communauté</h2>
+<div class="options">
+<label><input id="charts" type="checkbox" name="CHARTS_ENABLED"><span>Classements hebdomadaires<em>Une fois par semaine. L’actualisation manuelle reste disponible.</em></span></label>
+<label><input type="checkbox" name="DISCOVERY_AUTO"><span>Discographies et radar<em>Actualiser les artistes MusicBrainz chaque semaine.</em></span></label>
+<label><input type="checkbox" name="COMMUNITY_AUTO"><span>Notes et écoutes<em>Renouveler les données arrivées à expiration.</em></span></label>
+<label class="limit"><input name="COMMUNITY_CACHE_DAYS" type="number" required min="1" max="3650"><span>Jours de cache<em>MusicBrainz et ListenBrainz</em></span></label>
+</div></section>
+
+<section class="box"><h2>Corbeille</h2>
+<label class="retention">Durée de conservation en jours <input type="number" name="TRASH_DAYS" min="0" max="3650" required></label>
+<p>0 conserve les fichiers sans limite. Le délai court depuis la mise à la corbeille, y compris pour les albums déjà retirés. La purge définitive est vérifiée toutes les heures.</p>
+<p id="expiry"></p></section>
+<section class="box"><h2>Conteneur et accès</h2><p id="mounts"></p><p>La destination et les montages se configurent dans Docker Compose. Les valeurs du conteneur servent de réglages initiaux.</p></section>
+<section class="box"><h2>Maintenance</h2><div class="configFields"><label>Réorganisation des dossiers<select name="FOLDER_LAYOUT"><option value="album">Artiste / Album</option><option value="year">Artiste / Album (année)</option><option value="prefix">Artiste / Année - Album</option><option value="artist_year">Artiste / Artiste - Album (année)</option><option value="artist_prefix">Artiste / Artiste - Année - Album</option></select><small>Modèle utilisé pour proposer le rangement des albums. Le choix seul ne déplace aucun fichier.</small></label><label>Albums en parallèle<input type="number" name="MAINTENANCE_WORKERS" min="1" max="8" required><small>Cette limite sert aussi aux contrôles de pistes lors d’un changement d’édition. Augmente la charge du processeur et des disques.</small></label></div><label class="toggle"><input type="checkbox" name="MAINTENANCE_AUTO_RESUME"> Reprendre automatiquement les simulations interrompues</label><p>Ces réglages s’appliquent au prochain lancement ou à la prochaine reprise. La reprise automatique concerne uniquement les simulations interrompues, jamais celles mises en pause volontairement.</p></section>
+<section class="box"><h2>Apparence</h2><div class="configFields"><label>Thème de l’interface <select name="THEME"><option value="auto">Automatique (système ou navigateur)</option><option value="dark">Sombre</option><option value="light">Clair</option></select><small>Luminosité par défaut pour les appareils sans préférence locale.</small></label>
+<label>Couleur par défaut<select name="ACCENT"></select><small>Couleur des actions et des sélections sur les appareils sans choix local.</small></label></div>
+<p>En mode automatique, l’apparence suit le système ou le navigateur. Dans l’en-tête, la pastille change la couleur sur cet appareil. Le soleil ou la lune change la luminosité.</p><p id="themeStatus"></p><button id="followTheme" type="button" hidden>Reprendre le thème de l’administration</button></section>
+<div class="saveBar"><span role="status" id="result"></span><button type="button" id="reset">Charger les valeurs initiales</button><button type="submit" class="primary" id="save">Enregistrer</button></div>
+</form>
+<dialog id="confirmSettings"><h2>Confirmer les automatismes</h2><div id="warnings"></div>
+<div class="historyActions"><button autofocus id="cancel">Annuler</button><button id="accept" class="primary">Confirmer et enregistrer</button></div></dialog>
+</main><script type="application/x-supra" data-supra="/demo/static/integrations.js"></script><script type="application/x-supra" data-supra="/demo/static/navigation.js"></script><script type="application/x-supra" data-supra="/demo/static/operating-profile.js"></script><script type="application/x-supra" data-supra="/demo/static/settings.js"></script><script type="application/x-supra" data-supra="/demo/static/extensions.js"></script></html>

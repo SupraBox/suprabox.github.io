@@ -1,0 +1,20 @@
+#welcome{max-width:740px;margin:clamp(20px,4vw,48px) auto 60px;overflow-wrap:anywhere}
+#welcome h1{font-size:clamp(25px,4vw,36px);line-height:1.2}
+#welcome h2{margin:0;font-size:21px;scroll-margin-top:180px}
+#welcome .box{margin:18px 0;padding:clamp(16px,3vw,30px)}
+#welcome [hidden]{display:none}
+#steps{display:flex;padding:0;gap:8px;list-style:none}
+#steps li{flex:1;padding:10px 0;border-bottom:3px solid color-mix(in srgb,currentColor 22%,transparent);font-size:clamp(13px,2vw,16px)}
+#steps li[aria-current]{color:var(--flash);font-weight:700;border-color:currentColor}
+body[data-theme=light] #steps li[aria-current]{color:var(--toneDeep,#245b2d)}
+#welcome dl,#welcome .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:22px 0}
+#welcome dd{margin:0;text-align:right;font-weight:650}
+#welcome :is(select,input){display:block;width:100%;margin-top:5px}
+#welcome footer{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+#next{margin-left:auto}
+#welcome #noticeSetup{font-weight:600}
+@media(max-width:540px){
+ #welcome .choices,#welcome dl{grid-template-columns:1fr;gap:7px}
+ #welcome dd{text-align:left;margin-bottom:8px}
+ #welcome footer button{flex:1 1 auto}
+}

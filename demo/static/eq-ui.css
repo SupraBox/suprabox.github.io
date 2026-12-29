@@ -1,0 +1,91 @@
+#dock #eqOpen{flex:none;justify-content:center;min-width:44px;min-height:44px;padding:4px;color:var(--green);font-size:13px;font-weight:750}
+#dock #eqOpen.eqOn{background:var(--wash);border-color:var(--green);box-shadow:inset 0 -3px var(--green)}
+#eqDialog{
+ --eqInk:#faf8f5;--eqDim:#c3c2cd;--eqPad:#121318;--eqEdge:#ffffff20;--eqAccent:#ff977e;--eqPanel:#25262d;
+ width:min(922px,96vw);max-width:100%;max-height:94dvh;padding:0 28px 20px;overflow:auto;overscroll-behavior:contain;
+ color:var(--eqInk);background:linear-gradient(130deg,var(--eqPanel),#191a1f 65%);border:1px solid var(--eqEdge);
+ border-radius:26px;box-shadow:0 20px 70px #0005;font:14px/1.4 system-ui,sans-serif
+}
+#eqDialog::backdrop{background:#05070abc;backdrop-filter:blur(6px)}
+#eqDialog.eqSpatial{--eqAccent:#82e7cc}
+body[data-theme=light] #eqDialog{
+ --eqInk:#20212a;--eqDim:#50515e;--eqPad:#f3f3f7;--eqEdge:#24263329;--eqPanel:#fff;--eqAccent:#a33920;
+ background:white;color:var(--eqInk);border-color:var(--eqEdge)
+}
+body[data-theme=light] #eqDialog.eqSpatial{--eqAccent:#006957}
+#eqDialog :is(button,input,select){margin:0;min-height:44px;padding:0 12px;color:inherit;background:transparent;border:0;border-radius:12px;font:inherit;font-weight:550;min-width:0}
+#eqDialog :is(button,select){cursor:pointer}
+#eqDialog :is(select,input:not([type=range])){background:var(--eqPad);border:1px solid var(--eqEdge);max-width:100%;text-overflow:ellipsis}
+#eqDialog :focus-visible,#eqChart:focus-within{outline:2px solid var(--eqAccent);outline-offset:-2px}
+#eqDialog button:hover{background:var(--eqEdge)}
+#eqDialog button[aria-pressed=true]{background:color-mix(in srgb,var(--eqAccent) 14%,transparent);color:var(--eqAccent);font-weight:700}
+#eqDialog :is(.eqHead,.eqSong,.eqRow,.eqViews,.eqFoot,button,form){display:flex;align-items:center;gap:10px}
+#eqDialog :is(.eqHead,.eqRow,.eqFoot){justify-content:space-between}
+#eqDialog .eqHead{background:var(--eqPanel);position:sticky;top:0;z-index:1;padding:13px 0}
+#eqDialog h2,#eqDialog h3{margin:0;letter-spacing:-.7px;font-size:26px;line-height:1.2;color:inherit}
+#eqDialog h3{font-size:23px}
+#eqDialog #eqEnable{margin-left:auto}
+#eqEnable i{background:var(--eqAccent);width:46px;height:26px;border-radius:16px;padding:4px}
+#eqEnable i:before{display:block;content:'';margin-left:20px;background:var(--eqPad);border-radius:100%;width:18px;height:18px}
+#eqEnable[aria-checked=false] i{background:var(--eqDim)}
+#eqEnable[aria-checked=false] i:before{margin:0}
+#eqDialog #eqClose{font-size:24px;width:44px;justify-content:center}
+#eqDialog .eqSong{background:var(--eqPad);padding:10px 12px;margin:6px 0 18px;border-radius:16px;border:1px solid var(--eqEdge)}
+#eqArt{width:46px;height:46px;object-fit:cover;border-radius:9px}
+.eqSong div,.eqPane{min-width:0}
+.eqSong div>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#eqTrack{font-size:16px}
+#eqArtist,#eqDialog #eqReset,#eqWhy{color:var(--eqDim)}
+.eqLayout{display:grid;grid-template-columns:176px 1fr;gap:25px}
+#eqPresets{display:flex;flex-direction:column;gap:3px}
+#eqPresets svg{width:29px;height:22px;color:inherit}
+#eqPresets [aria-pressed=true]::after{content:'';margin-left:auto;background:currentColor;border-radius:50%;width:6px;height:6px}
+#eqDialog .eqViews{background:var(--eqPad);border-radius:14px;padding:3px;gap:2px}
+#eqBadge{font:650 11px/1.6 system-ui,sans-serif;color:var(--eqAccent);text-transform:uppercase;letter-spacing:.6px}
+#eqChart{margin:14px 0 6px;position:relative;background:var(--eqPad);border:1px solid var(--eqEdge);border-radius:16px;overflow:hidden;touch-action:none;cursor:crosshair;height:clamp(200px,32dvh,278px)}
+#eqPlot,#eqPlot svg{display:block;width:100%;height:100%;user-select:none;pointer-events:none}
+#eqDialog.eqOff #eqPlot{filter:grayscale(1)}
+#eqDialog #eqChart input{position:absolute;inset:0;opacity:0;width:1px;pointer-events:none}
+#eqDialog #eqIntensity{flex:1;padding:0;accent-color:var(--eqAccent);cursor:pointer}
+#eqPercent{min-width:48px;text-align:right;font-variant-numeric:tabular-nums;color:var(--eqAccent)}
+#eqWhy{margin:5px 0 15px;border-left:3px solid var(--eqAccent);padding-left:12px;overflow-wrap:anywhere}
+#eqDialog .eqFoot{margin-top:16px;border-top:1px solid var(--eqEdge);padding-top:14px;flex-wrap:wrap}
+#eqDialog #eqSave,#eqDialog #eqConfirm{background:var(--eqAccent);color:var(--eqPad);margin-left:auto;font-weight:700}
+#eqDialog #eqForm{margin-top:10px;justify-content:flex-end;flex-wrap:wrap}
+#eqDialog #eqInput{flex:1 1 200px}
+#eqMessage{color:var(--eqAccent);margin-top:6px}
+@media(max-width:720px),(max-height:580px){
+ #eqDialog{padding:0 14px 12px;border-radius:19px;font-size:13px;max-height:98dvh}
+ #eqDialog .eqHead{padding:4px 0;gap:3px}
+ #eqDialog :is(h2,h3){font-size:20px}
+ #eqDialog .eqSong{margin:3px 0 10px;padding:6px 9px}
+ #eqDialog .eqLayout{display:block}
+ #eqPresets{flex-direction:row;overflow-x:auto;gap:6px;scrollbar-width:thin;padding-bottom:7px}
+ #eqDialog #eqPresets button{border:1px solid var(--eqEdge);flex:none;gap:5px}
+ #eqPresets svg{width:21px}
+ #eqPresets [aria-pressed=true]::after{display:none}
+ #eqDialog :is(button,select){padding-inline:8px}
+ #eqBadge{font-size:10px;letter-spacing:0}
+ #eqDialog .eqRow{gap:5px}
+ #eqChart{height:clamp(160px,26dvh,216px);margin:7px 0 0}
+ #eqDialog .eqFoot{margin-top:8px;padding-top:8px;gap:5px}
+ #eqWhy{margin:2px 0 9px}
+ #eqDialog #eqInput{font-size:16px}
+}
+@media(max-width:500px){
+}
+@media(max-width:360px){
+ #eqEnable span{display:none}
+ #eqDialog .eqViews button{padding-inline:5px}
+ #eqDialog h3{font-size:17px}
+}
+#eqDialog [hidden]{display:none!important}
+#eqDialog #eqScope{margin-left:auto;flex:none;color:var(--eqAccent);background:var(--eqPanel)}
+#eqDialog #eqScope:disabled{background:transparent;color:var(--eqDim);opacity:1;cursor:default}
+#eqDialog #eqProfiles{flex:none;width:100%;max-width:176px}
+#eqAdvanced{margin-top:10px;border-top:1px solid var(--eqEdge)}
+#eqAdvanced summary{cursor:pointer;list-style:none;padding:13px 4px;color:var(--eqDim);font-weight:600}
+#eqAdvanced summary::-webkit-details-marker{display:none}
+#eqDialog .eqFoot{margin:0;padding:0;border:0}
+#eqDialog .eqFoot button{background:var(--eqPad)}
+#eqAdvanced label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}

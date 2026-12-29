@@ -1,0 +1,68 @@
+#sbDemoBar,#sbDemoGuide{
+ --demo-bg:#19231f;--demo-ink:#eef5ef;--demo-soft:#c1d0c8;--demo-edge:#ffffff20;
+ background:var(--demo-bg);color:var(--demo-ink);font:500 13px/1.35 system-ui,sans-serif
+}
+body[data-theme=light] :is(#sbDemoBar,#sbDemoGuide){
+ --demo-bg:#eaf3ea;--demo-ink:#163225;--demo-soft:#365345;--demo-edge:#19332227
+}
+#sbDemoBar{
+ display:flex;flex:none;align-items:center;gap:14px;padding:0 clamp(8px,2vw,32px);
+ border-bottom:1px solid var(--demo-edge)
+}
+body.playerOnly #sbDemoBar{display:none}
+#sbDemoBar strong{
+ font:700 12px/1.2 system-ui,sans-serif;padding:4px 9px;border-radius:20px;
+ color:#152511;background:#c6f885
+}
+#sbDemoBar div{margin-right:auto;color:var(--demo-soft)}
+#sbDemoBar div span+span::before{content:' · '}
+#sbDemoBar :is(a,button),#sbDemoGuide button{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;
+ color:inherit;background:transparent;border:0;border-radius:9px;font:inherit;font-weight:600;
+ padding:0 6px;text-decoration:none;cursor:pointer
+}
+#sbDemoBar :is(a,button):hover,#sbDemoGuide button:hover{background:var(--demo-edge)}
+#sbDemoBar :focus-visible,#sbDemoGuide :focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#sbDemoGuide{width:min(92vw,440px);padding:22px;border:1px solid var(--demo-edge);border-radius:20px;overflow:auto;max-height:90dvh;font-size:15px;line-height:1.55}
+#sbDemoGuide::backdrop{background:#050a0c99}
+#sbDemoGuide h2{margin:0;font-size:22px;letter-spacing:-.03em}
+#sbDemoGuide p{margin:10px 0;color:var(--demo-soft)}
+#sbDemoGuide ol{padding-left:22px}
+#sbDemoGuide li{margin:10px 0;padding-left:4px}
+#sbDemoGuide li::marker{font-weight:700}
+#sbDemoGuide footer{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+#sbDemoGuide button{min-height:44px;background:var(--demo-edge);padding:0 14px}
+#sbDemoGuide button:last-child{background:#c6f885;color:#152511}
+#sbDemoGuide button[hidden]{display:none}
+@media(max-width:730px){
+ #sbDemoBar{gap:6px;padding:0 4px}
+ #sbDemoBar :is(a,button){min-width:44px;min-height:44px}
+ #sbDemoBar :is(a,button:last-child) span{display:none}
+}
+@media(max-width:470px){
+ #sbDemoBar{font-size:12px;gap:3px}
+ #sbDemoBar div span{display:block;line-height:1.3}
+ #sbDemoBar div span+span::before{content:none}
+}
+@media(max-width:350px){#sbDemoBar button span{display:none}}
+#sbDemoBar #sampleOpen{background:#c6f885;color:#152511;padding:0 10px;min-height:32px;white-space:nowrap}
+#samplePicker{width:min(92vw,428px);max-height:90dvh;overflow:auto;background:#18211f;color:#f6faf3;border:1px solid #ffffff25;border-radius:22px;padding:22px;font:500 15px/1.45 system-ui,sans-serif}
+#samplePicker::backdrop{background:#050a0caa}
+#samplePicker header,#samplePicker button{display:flex;align-items:center;margin:0;padding:0;height:auto;background:none;border:none;color:inherit;box-shadow:none}
+#samplePicker header{justify-content:space-between}
+#samplePicker h2{font-size:23px;margin:0;letter-spacing:-.04em}
+#samplePicker header button{font-size:24px;width:36px;height:36px;justify-content:center}
+#samplePicker p,#samplePicker small{color:#bfcdc8}
+#samplePicker section{display:grid;gap:8px;margin:16px 0}
+#samplePicker section button{width:100%;border-radius:14px;gap:14px;padding:14px;background:#ffffff0b;text-align:left;font-size:14px;cursor:pointer}
+#samplePicker section button:hover{background:#ffffff19}
+#samplePicker i{background:#b3f3cb;color:#122519;border-radius:50%;font-style:normal;text-align:center;width:40px;line-height:40px}
+#samplePicker [data-clip=electro] i{background:#c1b2ff}
+#samplePicker [data-clip=rock] i{background:#ffac80}
+#samplePicker span{flex:1}
+#samplePicker b,#samplePicker small{display:block}
+#samplePicker b{font-size:16px}
+#samplePicker small{font-size:13px;font-weight:450}
+@media(max-width:420px){#sbDemoBar button span{display:none}#sbDemoBar div span:first-child{display:none}}
+#samplePicker small{letter-spacing:normal;text-transform:none;color:#bfcdc8}
+#samplePicker header button{cursor:pointer}

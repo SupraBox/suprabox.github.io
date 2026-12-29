@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><meta name="robots" content="noindex"><script src="/demo/simulation.js"></script><link rel="stylesheet" href="/demo/banner.css"><script src="/demo/static/language.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/demo/static/favicon.svg">
+<title>SupraBox · Maintenance</title>
+<link rel="stylesheet" href="/demo/static/repair.css"><script type="application/x-supra" data-supra="/demo/static/simulation.js"></script><script defer type="application/x-supra" data-supra="/demo/static/repair.js"></script>
+<link rel="stylesheet" href="/demo/static/gain-audit.css">
+<link rel="stylesheet" href="/demo/static/style.css"><link rel="stylesheet" href="/demo/static/tagDiff.css">
+<link rel="stylesheet" href="/demo/static/library.css"><link rel="stylesheet" href="/demo/static/maintenance.css"><link rel="stylesheet" href="/demo/static/health.css">
+<link rel="stylesheet" href="/demo/static/library-beta.css"><header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#c6f885"/><path d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v5" stroke="#14271f" stroke-width="2.8" stroke-linecap="round"/></svg> SupraBox</div><nav class="sections" aria-label="Sections"><a href="/demo/library/">Bibliothèque</a><a href="/demo/playlists/">Playlists</a><a href="/demo/discovery/">Découverte</a><a href="/demo/traitement/" class="selected">Traitement</a><a href="/demo/settings/">Paramètres</a></nav><div class="live" id="live">Connexion…</div><button type="button" class="themeToggle" aria-label="Activer le thème clair" title="Thème clair">☼</button></div></header>
+<div id="feedback" class="wrap error" role="alert"></div>
+<main id="overview" class="wrap">
+<nav class="subnav" aria-label="Traitement"><a href="/demo/traitement/">Import</a><a href="/demo/maintenance/" aria-current="page">Maintenance</a></nav>
+<nav class="subtabs" id="views" aria-label="Tâches de maintenance">
+<button data-task="batch" aria-controls="batchTask" aria-pressed="true" class="active">Mon lot</button>
+<button data-task="health" aria-controls="healthTask" aria-pressed="false">Diagnostic</button>
+<button data-task="sync" aria-controls="syncTask" aria-pressed="false">Écoutes</button>
+<button data-task="history" aria-controls="historyTask" aria-pressed="false" id="past">Historique</button>
+</nav>
+<div class="taskIntro"><h1 id="taskTitle">Préparer un lot</h1><p id="mount"></p></div>
+<section id="batchTask" aria-label="Maintenance par lot">
+<ol id="lotSteps" aria-label="Étapes du lot" hidden>
+<li><span>1</span>Préparer</li>
+<li aria-label="2. Simuler et vérifier"><span>2</span>Simulation</li>
+<li><span>3</span>Appliquer</li>
+<li><span>4</span>Historique</li>
+</ol>
+<div id="previewConflict" class="notice" role="status" hidden></div>
+<div id="setup" hidden>
+<section class="box" id="selectionBox">
+<p id="fromAudit" role="status" hidden></p>
+<h2>Albums <span id="selectionCount" role="status"></span></h2>
+<details id="chooseAlbums"><summary>Filtrer et choisir les albums</summary>
+<div class="filters">
+<input id="search" type="search" placeholder="Rechercher un album…" aria-label="Album">
+<select id="artist" aria-label="Artiste"></select>
+<select id="filter" aria-label="Qualité audio">
+<option value="all">Tous les albums</option><option value="low">Débit insuffisant</option>
+<option value="gain">Gain de piste absent</option><option value="source">Avec FLAC</option>
+<option value="missing">Sans FLAC</option><option value="mono">Mono</option><option value="match">Éditions à confirmer</option><option value="uncertain">Rapprochements incertains</option></select>
+</div>
+<p id="filterLimit" hidden></p>
+<div class="between"><span id="results"></span><button id="all">Tout cocher</button><button id="none">Décocher</button></div>
+<div id="albums" class="albumlist"></div>
+<p>Les filtres limitent la sélection aux albums visibles. Le débit affiché est une estimation de l’index.</p>
+</details></section>
+<div id="setupActions">
+<section class="box" id="opBox"><h2>Opérations à simuler</h2>
+<details class="taskGroup" id="batchAudio"><summary>Audio<span></span></summary>
+<div class="options">
+<label><input type="checkbox" value="encode" checked><span>Réencoder les pistes sous le seuil<em id="target"></em></span></label>
+<a href="/demo/settings/#bitrateLimits">Modifier les seuils</a>
+<label><input type="checkbox" value="gain" checked><span>Recalculer ReplayGain<em>Piste et album à −18 LUFS. Obligatoire sur les albums réencodés.</em></span></label>
+</div></details>
+<details class="taskGroup" id="batchTags"><summary>Métadonnées<span></span></summary>
+<div class="options">
+<label><input type="checkbox" value="numbering"><span>Numérotation seule · FLAC → Opus<em>Modifier les numéros et les totaux de disques et de pistes. Conserver les identifiants, les titres et tous les autres tags Opus.</em></span></label>
+<label><input type="checkbox" value="harmonize"><span>Harmoniser les éditions · FLAC → Opus<em>Opération exclusive. Reprendre les tags MusicBrainz des FLAC selon tes règles de métadonnées. Audio, gain et pochettes Opus conservés.</em></span></label>
+<label><input type="checkbox" value="clean" checked><span>Nettoyer les tags<em>Regrouper les doublons et retirer les champs non retenus.</em></span></label>
+<label><input type="checkbox" value="cover" checked><span>Uniformiser les pochettes<em>JPEG 1200 × 1200, qualité 90. Conserver les images conformes.</em></span></label>
+</div></details>
+<details class="taskGroup" id="batchAdvanced"><summary>Options avancées<span></span></summary>
+<div class="options">
+<label><input type="checkbox" value="musicbrainz"><span>Actualiser MusicBrainz<em>Envoie les métadonnées à MusicBrainz et, en mode systématique, les empreintes à AcoustID. Parution Opus identifiée et complète requise.</em></span></label>
+<label><input id="includeShort" type="checkbox"><span>Inclure les extraits de moins de 15 secondes<em>Par défaut, leur audio est préservé même sous le seuil. Une empreinte exploitable reste obligatoire.</em></span></label>
+<label><input id="force" type="checkbox"><span>Recontrôler les albums déjà traités<em>Le seuil et la vérification du FLAC restent actifs.</em></span></label>
+</div></details>
+<details class="taskGroup" id="batchFolders"><summary>Rangement des dossiers<span></span></summary>
+<p>Les dossiers sont déplacés avec leurs annexes, dont les pochettes et les paroles. <a href="/demo/settings/">Modèle de classement →</a></p>
+<div class="options" id="folderOptions">
+<label class="limit">Cible <select id="moveScope"><option value="both">FLAC et Opus</option><option value="archive">FLAC</option><option value="library">Opus</option></select></label>
+<label><input type="checkbox" data-kind="case">Corriger la casse</label>
+<label><input type="checkbox" data-kind="name">Corriger le nom</label>
+<label><input type="checkbox" data-kind="tree">Corriger l’arborescence</label>
+</div><button id="foldersOnly">Choisir uniquement le rangement</button></details>
+</section>
+</div>
+<section class="box between" id="simulateBox"><div><strong id="estimate"></strong>
+<p>Sur copies. Aucune écriture avant confirmation.</p>
+<p class="error" id="batchAlert" hidden></p></div>
+<button class="primary" id="simulate" disabled>Simuler la sélection</button></section>
+</div>
+<div id="work" hidden>
+<section class="box"><div class="between"><h2 id="phase"></h2><div id="controls"></div></div>
+<progress id="progress" aria-label="Progression du lot" max="1"></progress><p id="message" role="status"></p><section id="runtime" aria-label="Ressources et albums en cours" hidden><div id="resourceSummary" class="resourceSummary"></div><div id="activeAlbums" class="activeAlbums"></div></section><p id="ops"></p>
+<div id="totals" class="stats"></div><div id="reviewTools"></div>
+</section>
+<div id="report"></div>
+<div id="review"></div>
+</div>
+<details class="betaPanel" id="migrationPanel">
+<summary>Migration globale Opus / MP3</summary>
+<p>Recréer les copies de diffusion depuis les archives FLAC vérifiées. Les albums déjà au format cible restent inchangés.</p>
+<div id="migrationStatus" role="status"></div>
+<div id="migrationContent"></div>
+</details>
+</section>
+<section id="healthTask" hidden aria-label="Diagnostic">
+<p class="taskHint">Analyse sans modification. Prépare un lot depuis les résultats ou choisis directement tes albums dans « Mon lot ».</p>
+<details class="box" id="healthPanel">
+<summary>Santé de la bibliothèque <span id="healthSummary"></span></summary>
+<div class="auditLaunch">
+<div><p>Le contrôle rapide vérifie les doublons, les tags et les pochettes. L’analyse approfondie vérifie aussi le décodage et la qualité des FLAC.</p></div>
+<div class="historyActions"><button class="primary" id="quickAudit" disabled>Analyse rapide</button><button id="deepAudit" disabled>Analyse approfondie</button><button id="stopAudit" hidden>Arrêter</button></div>
+</div>
+<p class="auditHint">Les imports peuvent être retardés pendant l’analyse.</p>
+<progress id="auditProgress" hidden aria-label="Progression des contrôles"></progress>
+<p id="auditStatus" role="status"></p><div id="auditReport"></div>
+</details>
+<details class="box" id="gainPanel">
+<summary>Audit ReplayGain des Opus</summary>
+<p>Contrôle tous les Opus indexés dans la bibliothèque. La simulation mesure chaque album sur des copies temporaires, puis les supprime. Elle peut retarder les imports. Aucun changement dans la bibliothèque.</p>
+<div class="historyActions"><button id="gainRead" disabled>Lire les tags</button><button id="gainMeasure" disabled>Mesurer et simuler</button><button id="gainCancel" hidden>Arrêter</button></div>
+<progress id="gainProgress" hidden aria-label="Pistes examinées"></progress>
+<p role="status" id="gainStatus"></p>
+<div id="gainResults" hidden>
+<p id="gainSummary"></p><button class="primary" id="gainBatch" hidden></button>
+<details><summary>Interpréter les résultats</summary>
+<p>ReplayGain à −18 LUFS et R128 à −23 LUFS sont deux scénarios de lecture distincts. R128 est converti en dB (Q7.8). À mesure égale, ReplayGain vaut généralement R128 + 5 dB. Un écart supérieur à 0,1 dB peut venir d’une autre cible ou d’une limitation des crêtes. R128 est facultatif.</p>
+<p>Le décodeur applique l’en-tête avant le gain choisi. L’écart à la cible inclut les deux. Les crêtes indiquées après gain sont des estimations en dBFS, à partir des tags si l’en-tête est nul ou des échantillons mesurés. Au-delà de +0,05 dBFS, un écrêtage est possible. Les pics entre échantillons et les réglages du lecteur restent inconnus.</p>
+<p>Les mesures brutes excluent l’en-tête. Les variations entre morceaux en mode album peuvent être voulues. La simulation propose ReplayGain à −18 LUFS avec prévention de l’écrêtage, sans R128 et avec en-tête à zéro. Un tiret indique une valeur absente, invalide ou indéterminée.</p>
+</details>
+<label><input type="checkbox" id="gainFilter"> Albums avec observations uniquement</label>
+<div id="gainRows" class="auditRows"></div>
+<div class="historyActions"><button id="gainPrev">Précédent</button><span id="gainPage"></span><button id="gainNext">Suivant</button></div>
+</div>
+</details>
+<details class="box" id="deps"><summary>Composants et dépendances</summary>
+<section class="hero"><div><small>IMAGE DOCKER · 1.3.3</small><p id="depTime" role="status"></p></div><button class="primary" id="checkDeps">Vérifier les mises à jour</button></section>
+<div class="box"><div id="depSummary"></div><div class="depTable"><table><thead><tr><th>Composant</th><th>Source</th><th>Installée</th><th>Disponible</th><th>État</th></tr></thead><tbody id="depRows"></tbody></table></div></div>
+<p>La vérification consulte les dépôts de Debian 13 et les versions publiées sur PyPI. Les versions proposées restent à tester avec SupraBox. Pour les installer, déploie une nouvelle image Docker.</p>
+</details></section>
+<section id="syncTask" hidden aria-label="Notes et écoutes">
+<details class="box" id="syncPanel"><summary>MusicBrainz et ListenBrainz</summary>
+<p>Les notes MusicBrainz apparaissent dans la grille à partir de dix votes. ListenBrainz fournit les écoutes. Seuls les identifiants publics des albums et enregistrements sont transmis.</p>
+<p id="syncStatus" role="status"></p>
+<div class="actions"><button id="sync" disabled>Compléter et actualiser les données</button><button id="stopSync" hidden>Arrêter</button>
+<a href="/demo/settings/">Configurer le cache et l’actualisation automatique →</a></div></details>
+</section>
+<section id="historyTask" hidden aria-label="Historique et restauration">
+<p class="taskHint">Restaure les fichiers et les chemins sauvegardés avant application. Les fichiers modifiés depuis sont protégés.</p>
+<div id="runs" aria-live="polite"></div>
+<details class="box" id="organize">
+<summary>Anciens lots de rangement indépendant</summary>
+<p>Classe les albums d’après leurs tags, sans renommer les pistes ni modifier l’audio. Le dossier entier suit, pochettes et paroles comprises. Pour les différences de casse, la graphie existante dans Jellyfin est prioritaire. <a href="/demo/settings/">Modèle de classement →</a></p>
+<fieldset id="orgFields">
+<div class="filters"><input type="search" id="orgSearch" aria-label="Filtrer les dossiers" placeholder="Artiste ou album…">
+<select id="orgScope" aria-label="Formats à déplacer"><option value="both">FLAC et Opus</option><option value="archive">FLAC · Archive</option><option value="library">Opus · Jellyfin</option></select></div>
+<div class="between"><strong id="orgCount"></strong><button id="orgAll">Cocher les résultats</button><button id="orgClear">Tout décocher</button></div>
+<div id="orgAlbums" class="albumlist"></div>
+<button id="orgPreview" disabled>Simuler le rangement</button>
+<div role="status" id="orgStatus"></div>
+<div id="orgResult"></div>
+<details><summary>Historique des déplacements</summary><div id="orgHistory"></div></details>
+</fieldset>
+</details>
+</section>
+<footer>SupraBox 1.3.3 &nbsp; · &nbsp; La maintenance audio conserve les FLAC en lecture seule.</footer>
+</main>
+<script type="application/x-supra" data-supra="/demo/static/navigation.js"></script><script type="application/x-supra" data-supra="/demo/static/tagDiff.js"></script><script type="application/x-supra" data-supra="/demo/static/maintenance.js"></script><script type="application/x-supra" data-supra="/demo/static/health.js"></script><script type="application/x-supra" data-supra="/demo/static/organize.js"></script>
+<script type="application/x-supra" data-supra="/demo/static/gain-audit.js"></script>
+<script type="application/x-supra" data-supra="/demo/static/library-beta.js"></script></html>

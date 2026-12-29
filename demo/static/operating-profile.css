@@ -1,0 +1,85 @@
+#operatingProfile{
+ --opInk:var(--flash);--opMuted:#becdc9;--opSurface:var(--tonePanel,#192124);--opRule:#82998f60;
+ margin:0 0 24px;padding:clamp(14px,2vw,24px);background:var(--opSurface);border:1px solid var(--opRule);
+ border-radius:18px;overflow-wrap:anywhere;container-type:inline-size
+}
+body[data-theme=light] #operatingProfile{--opInk:var(--toneDeep,#245b2d);--opMuted:#42564f;--opSurface:white}
+#welcome #operatingProfile{border:0;border-bottom:1px solid var(--opRule);border-radius:0;padding:0 0 18px;background:none}
+#operatingProfile .opHeading,#operatingProfile .opActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+#operatingProfile .opHeading h2{margin:0 auto 0 0;font-size:21px;line-height:1.2}
+#operatingProfile .opHeading strong{font-size:14px;color:var(--opInk);border-radius:18px;background:color-mix(in srgb,var(--opInk) 10%,transparent);padding:4px 12px}
+#operatingProfile p,#operatingProfile button span span,#operatingProfile .opPresets span{font-size:14px;font-weight:400;line-height:1.4;color:var(--opMuted);margin:8px 0 14px}
+#operatingProfile :is(p,strong):empty,#operatingProfile [hidden]{display:none}
+#operatingProfile :is(button,summary){min-height:44px;white-space:normal;cursor:pointer}
+#operatingProfile :focus-visible{outline:2px solid var(--opInk);outline-offset:3px}
+#operatingProfile .opPresets,#operatingProfile .opGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#operatingProfile :is(.opPresets,.opGrid) button{
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:center;gap:5px 10px;
+ background:transparent;border:1px solid var(--opRule);color:inherit;text-align:left;border-radius:14px;
+ font-size:16px;padding:14px;width:100%;margin:0
+}
+#operatingProfile .opPresets span{grid-column:1/-1;margin:0}
+#operatingProfile .opPresets [aria-pressed=true]{background:color-mix(in srgb,var(--opInk) 9%,transparent);color:var(--opInk);border-color:currentColor}
+#operatingProfile .opPresets [aria-pressed=true] strong:after{content:" ✓"}
+#operatingProfile details{margin:10px 0 0}
+#operatingProfile summary{font-size:15px;font-weight:650;padding:11px 0}
+#operatingProfile .opGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+#operatingProfile .opGrid button{grid-template-columns:minmax(0,1fr) auto;padding:12px 0;border-radius:0;border-width:1px 0 0;font-size:15px}
+#operatingProfile .opGrid button span span{display:block;margin:2px 0 0}
+#operatingProfile .opGrid i{width:38px;height:24px;padding:4px;background:var(--opMuted);border-radius:15px}
+#operatingProfile .opGrid i:before{display:block;content:'';width:16px;height:16px;border-radius:50%;background:var(--opSurface)}
+#operatingProfile .opGrid [aria-checked=true] i{background:var(--opInk)}
+#operatingProfile .opGrid [aria-checked=true] i:before{margin-left:auto}
+#operatingProfile .opImpact:not(:empty){border-inline-start:3px solid var(--opInk);padding-left:12px;margin:12px 0}
+#operatingProfile .opImpact p{margin:4px 0;color:inherit}
+#operatingProfile .opActions{justify-content:flex-end}
+#operatingProfile .opMessage button{margin-left:8px}
+#operatingProfile .opPresets button{display:flex;flex-direction:column;align-items:stretch;gap:0;overflow:hidden;padding:0 0 12px}
+#operatingProfile .opPresets svg{display:block;width:100%;height:clamp(94px,13cqw,136px)}
+#operatingProfile .opPresets strong{padding:10px 12px 0;letter-spacing:-.3px}
+#operatingProfile .opPresets span{padding:4px 12px 0}
+#operatingProfile .opPresets button[aria-pressed=true]{box-shadow:0 0 0 1px var(--opInk)}
+#operatingProfile .opPresets button:hover{border-color:var(--opInk)}
+.opPreview{margin-top:16px}
+.opCaption,.opMenu,.opLibrary,.opTools,.opPlayer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.opCaption{font-size:14px;justify-content:space-between;margin-bottom:6px}
+.opCaption span,.opMenu span,.opAlbum span{color:var(--opMuted)}
+.opShell{background:color-mix(in srgb,var(--opMuted) 5%,var(--opSurface));border:1px solid var(--opRule);border-radius:14px;overflow:hidden;font-size:13px;font-variant-numeric:tabular-nums}
+.opMenu,.opLibrary,.opPlayer{padding:10px 16px}
+.opMenu{font-weight:600;gap:4px 18px;border-bottom:1px solid var(--opRule)}
+.opMenu b{color:var(--opInk);box-shadow:0 2px var(--opInk)}
+.opLibrary{padding-block:14px}
+.opSleeve{width:56px;aspect-ratio:1;border-radius:8px;background:linear-gradient(155deg,transparent 58%,#e26453 59%),radial-gradient(circle at 64% 42%,#ffd38f 0 31%,#16486a 32%);box-shadow:0 3px 8px #0002}
+.opAlbum{display:grid;gap:1px}
+.opAlbum strong{font-size:17px;letter-spacing:-.5px}
+.opTools{gap:5px;margin-left:auto}
+.opTools span{padding:4px 8px;border:1px solid var(--opRule);border-radius:7px;background:var(--opSurface)}
+.opPlayer{flex-wrap:nowrap;gap:9px;border-top:1px solid var(--opRule);background:var(--opSurface)}
+.opPlayer b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--opInk);color:var(--opSurface);font:12px system-ui}
+.opPlayer i{flex:1;height:16px;background:linear-gradient(90deg,var(--opInk) 31.58%,var(--opMuted) 31.58%);mask:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 5px);clip-path:polygon(0 42%,8% 7%,12% 40%,19% 23%,25% 38%,30% 0,38% 34%,48% 14%,55% 40%,64% 17%,72% 39%,81% 0,89% 31%,95% 15%,100% 44%,100% 65%,92% 87%,85% 67%,78% 96%,70% 63%,65% 83%,59% 61%,46% 100%,37% 67%,30% 91%,23% 60%,16% 87%,9% 67%,5% 90%,0 60%)}
+@container(max-width:800px){
+ .opTools{width:100%;margin-left:0}
+ #operatingProfile .opPresets button{font-size:15px}
+}
+@container(max-width:620px){
+ #operatingProfile .opGrid{grid-template-columns:minmax(0,1fr)}
+ #operatingProfile .opGrid button{padding:6px 0;font-size:14px}
+ #operatingProfile .opGrid button span span{font-size:13px}
+ #operatingProfile .opPresets{gap:6px}
+ #operatingProfile .opPresets button{padding-bottom:8px;font-size:clamp(12px,4cqw,15px);border-radius:10px;text-align:center;position:relative}
+ #operatingProfile .opPresets strong{padding:8px 0 0}
+ #operatingProfile .opPresets svg{height:clamp(52px,20cqw,86px)}
+ #operatingProfile .opPresets span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #operatingProfile .opPresets [aria-pressed=true] strong:after{position:absolute;right:4px;top:4px;background:var(--opInk);color:var(--opSurface);width:18px;line-height:18px;border-radius:50%}
+ .opMenu,.opLibrary,.opPlayer{padding:8px 10px;gap:6px 10px}
+ .opSleeve{width:42px}
+ .opMenu{font-size:12px}
+ .opTools span{padding:2px 6px;font-size:12px}
+ .opCaption{font-size:13px}
+}
+@container(max-width:280px){
+ #operatingProfile .opPresets{grid-template-columns:1fr}
+ #operatingProfile .opPresets button{display:grid;grid-template-columns:86px 1fr;align-items:center;padding:0;font-size:14px}
+ #operatingProfile .opPresets strong{padding:0}
+ #operatingProfile .opPresets [aria-pressed=true] strong:after{left:3px;right:auto}
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide de démarrage · SupraBox</title>
+<link rel="icon" href="/assets/logo.svg"><link rel="stylesheet" href="/site.css"></head>
+<body><header class="wrap"><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="38" height="38">SupraBox</a>
+<nav><a href="/#modules">Modules</a><a href="/demo/" class="outline">Essayer la démo</a></nav></header>
+<main class="wrap start">
+<p class="eyebrow"><i></i> Guide de démarrage</p>
+<h1>Ton premier album dans SupraBox</h1>
+<p class="introText">Commence avec un dossier de musique en lecture seule. La bibliothèque et le lecteur fonctionnent sans Jellyfin.</p>
+<a class="guideLink" href="/demo/">Pas encore accès aux sources privées ? Essayer la démo →</a>
+<section class="steps"><span>01</span><div><h2>Choisis ton point de départ</h2>
+<p><strong>Écoute</strong> suffit pour écouter tes fichiers, créer des playlists et lancer une radio. C’est le profil proposé à la première installation.</p>
+<p><strong>Organisation</strong> ajoute la correction des tags, la vérification des fichiers et le rangement des dossiers.</p>
+<p><strong>Complet</strong> ajoute les imports et la création de copies d’écoute en Opus ou MP3.</p>
+<a href="/#modules">Comparer les sept modules →</a></div></section>
+<section class="steps"><span>02</span><div><h2>Prépare tes dossiers</h2>
+<p>Pour cet essai local, il te faut les sources de SupraBox et Docker avec Compose. Dans un terminal macOS ou Linux, ouvre le dossier du projet puis exécute ces commandes.</p>
+<pre><code>docker compose version
+mkdir -p data/inbox data/archive data/library data/state
+cp -n .env.example .env
+chmod 600 .env</code></pre>
+<p>Dans <code>.env</code>, donne à <code>SUPRABOX_PASSWORD</code> une valeur unique d’au moins 16 caractères. Adapte <code>PUID</code> et <code>PGID</code> au compte qui peut lire tes fichiers. Garde <code>BIND_ADDRESS=127.0.0.1</code> pour cet essai local.</p>
+<details open><summary>J’ai déjà des MP3 ou des Opus</summary><p>Indique le chemin absolu de leur dossier dans <code>LIBRARY_PATH</code>. Tu peux laisser les dossiers d’archives et d’import vides.</p></details>
+<details><summary>J’ai des originaux FLAC</summary><p>Indique leur dossier dans <code>ARCHIVE_PATH</code>. Si tu as aussi des copies MP3 ou Opus, utilise un dossier distinct dans <code>LIBRARY_PATH</code>.</p></details>
+<p>Vérifie les chemins. Garde les trois accès musicaux sur <code>ro</code> et le dossier d’import vide. Seul <code>/state</code> a besoin d’être modifiable pour ce premier essai.</p></div></section>
+<section class="steps"><span>03</span><div><h2>Démarre le serveur</h2>
+<pre><code>docker compose config --quiet
+docker compose build init-state
+docker compose up -d
+docker compose ps -a</code></pre>
+<p>Sur ce même ordinateur, ouvre <code>http://127.0.0.1:8787/</code> et connecte-toi avec <code>admin</code> et ton mot de passe initial.</p></div></section>
+<section class="steps"><span>04</span><div><h2>Lance ta première écoute</h2>
+<p>Dans l’assistant, vérifie les dossiers, sélectionne ton profil puis choisis <strong>Indexer ma bibliothèque</strong>. Ouvre un album dans Bibliothèque et lance une piste.</p>
+<p>Pour changer de profil ou ajuster un seul module, ouvre <strong>Paramètres → Intégrations → Profil de fonctionnement</strong>, puis sélectionne <strong>Enregistrer le profil</strong>. Ce choix s’applique à tous les comptes. Les permissions des dossiers restent inchangées.</p></div></section>
+</main><footer class="wrap"><a href="/">← Retour au site</a><a href="/demo/">Essayer la démo →</a></footer></body></html>

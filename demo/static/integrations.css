@@ -1,0 +1,107 @@
+#integrationHub{
+ --hubLine:#394846;--hubSurface:var(--tonePanel,#171f21);--hubInk:var(--flash);
+ --hubMuted:#b4c5c0;--hubWash:#ffffff0b;--hubThird:#e1c2ff;
+ --hubActive:#a2e8b3;--hubAvailable:#a5d6ff;--hubError:#ffb6a4;
+ margin-bottom:22px;overflow-wrap:anywhere
+}
+body[data-theme=light] #integrationHub{
+ --hubLine:#cddbd4;--hubSurface:white;--hubInk:var(--toneDeep,#245b2d);
+ --hubMuted:#485e54;--hubWash:#162e240a;--hubThird:#713a94;
+ --hubActive:#18613a;--hubAvailable:#135b8c;--hubError:#982c19
+}
+.hero .hubManage{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:12px;background:var(--flash);color:#152019;font-weight:650;text-decoration:none}
+.hero .hubManage:hover{text-decoration:underline}
+#integrationHub :is(button,input,select,a){font:inherit;font-size:14px;min-height:44px}
+#integrationHub :focus-visible,.hero .hubManage:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.hubTools,#hubFilters,.hubQuery,#hubLinks,.hubTop,.hubName,.hubTags{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.hubTools{justify-content:space-between;gap:14px}
+#hubFilters button,#integrationHub .hubQuery :is(input,select),#hubEmpty button{
+ color:inherit;background:var(--hubSurface);border:1px solid var(--hubLine);border-radius:11px;padding:9px 12px
+}
+#hubFilters button{display:inline-flex;align-items:center;gap:8px;font-weight:550}
+#hubFilters button span{font-size:12px;font-variant-numeric:tabular-nums;color:var(--hubMuted)}
+#hubFilters button:hover,#hubEmpty button:hover{border-color:var(--hubInk)}
+#hubFilters button[aria-pressed=true]{color:var(--hubInk);border-color:currentColor;background:color-mix(in srgb,var(--hubInk) 9%,var(--hubSurface))}
+#hubFilters button[aria-pressed=true] span{color:inherit}
+.hubQuery{flex:1 1 338px;max-width:430px;min-width:0;flex-wrap:nowrap}
+#hubSearch{width:100%;min-width:0}
+#hubSearch::placeholder{color:var(--hubMuted);opacity:1}
+#hubOrigin{flex:none;width:132px;max-width:48%}
+#hubResult{font-size:13px;color:var(--hubMuted);margin:14px 0}
+#hubCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,302px),1fr));gap:16px}
+#hubCards article{
+ min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px;
+ border:1px solid var(--hubLine);border-radius:20px;background:var(--hubSurface);
+ box-shadow:0 6px 20px #00000008
+}
+#hubCards article:focus-within,#hubCards article:hover{border-color:var(--hubInk)}
+.hubTop{justify-content:space-between}
+.hubIcon{display:grid;place-items:center;width:48px;aspect-ratio:1;border-radius:15px;color:var(--hubInk);background:color-mix(in srgb,currentColor 10%,transparent)}
+.hubIcon svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.hubState,.hubName span,.hubTags span{font-size:12px;font-weight:600;color:var(--hubMuted)}
+.hubState{display:flex;align-items:center;gap:6px;border-radius:18px;padding:5px 10px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.hubState::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.hubState[data-state=active]{color:var(--hubActive)}
+.hubState[data-state=available]{color:var(--hubAvailable)}
+.hubState[data-state=error]{color:var(--hubError)}
+#hubCards h3,#hubLinks h2{margin:0;font-size:21px;letter-spacing:-.5px;line-height:1.22}
+.hubName .hubThird{color:var(--hubThird);border:1px solid currentColor;border-radius:6px;padding:1px 6px}
+#hubCards p,#hubEmpty p{color:var(--hubMuted);font-size:14px;line-height:1.55;margin:0}
+.hubTags{margin-top:auto;gap:6px}
+.hubTags span{padding:4px 9px;border-radius:7px;background:var(--hubWash);font-weight:500}
+.hubTags:empty{visibility:hidden}
+#hubCards article:only-child{max-width:540px}
+#hubCards a,.hubUnavailable{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--hubLine);padding-top:10px;color:var(--hubInk);font-weight:650;text-decoration:none}
+#hubCards a:hover{text-decoration:underline}
+#hubCards a span{font-size:20px}
+.hubUnavailable{font-size:14px;min-height:44px;color:var(--hubMuted)}
+#hubEmpty{padding:28px 12px;text-align:center;border:1px dashed var(--hubLine);border-radius:16px}
+#hubEmpty button{margin-top:14px}
+#hubLinks{margin-top:28px;gap:4px 18px}
+#hubLinks h2{margin-right:auto}
+#hubLinks a{display:flex;align-items:center;color:var(--hubInk);font-weight:600}
+:is(#transportPanel,#jellyPanel,#quickConnect){scroll-margin-top:12px}
+@media(max-width:740px){
+ #overview:has(#integrationHub:not([hidden])) .hero{padding-block:14px}
+ #overview:has(#integrationHub:not([hidden])) .hero p{margin:4px 0}
+ .hubQuery{max-width:none;flex-basis:100%}
+ #hubFilters{gap:6px;max-width:315px}
+ #hubFilters button{gap:5px;padding:8px 10px;font-size:13px}
+ #integrationHub .hubQuery :is(input,select){padding-inline:7px;font-size:16px}
+ #hubCards article{padding:16px;gap:11px}
+ #hubLinks h2{flex-basis:100%}
+ #hubLinks{column-gap:13px}
+}
+@media(max-width:740px){
+ #overview:has(#integrationHub:not([hidden])) .subnav{flex-wrap:nowrap;overflow-x:auto}
+ #overview:has(#integrationHub:not([hidden])) .hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}
+ #overview:has(#integrationHub:not([hidden])) .hero div{display:contents}
+ #overview:has(#integrationHub:not([hidden])) .hero small{display:none}
+ #overview:has(#integrationHub:not([hidden])) .hero p{grid-column:1/-1;grid-row:2;font-size:14px}
+ .hero .hubManage{font-size:13px;padding:8px 10px}
+ #hubOrigin{flex:none;width:116px}
+}
+.hubFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--hubLine);padding-top:6px}
+#hubCards .hubFoot :is(a,.hubUnavailable){border:0;padding:0;gap:10px}
+#integrationHub button.hubToggle{position:relative;display:grid;place-items:center;flex:0 0 48px;min-width:48px;height:44px;background:none;border:0;padding:0;box-shadow:none}
+.hubToggle::before,.hubToggle::after{content:"";grid-area:1/1;border-radius:20px}
+.hubToggle::before{width:44px;height:24px;background:var(--hubLine);border:1px solid var(--hubMuted)}
+.hubToggle::after{width:18px;height:18px;transform:translateX(-10px);background:var(--hubSurface)}
+.hubToggle[aria-checked=true]::before{background:var(--hubInk);border-color:var(--hubInk)}
+.hubToggle[aria-checked=true]::after{transform:translateX(10px)}
+.hubToggle:disabled{opacity:.55}
+.hubConfirm{width:min(420px,92vw);max-height:88dvh;overflow:auto;background:var(--hubSurface);color:inherit;border:1px solid var(--hubLine);border-radius:20px;padding:24px}
+.hubConfirm::backdrop{background:#050a0ac2}
+.hubConfirm h2{margin:0;font-size:22px;letter-spacing:-.4px}
+.hubConfirm p{font-size:15px;line-height:1.55;color:var(--hubMuted)}
+.hubConfirm footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}
+
+/* The local address is also used by DLNA. */
+html[data-modules-off~="jellyfin"] .moduleSettings :is(#jellyPanel, #quickConnect > :not(#localOrigin), .saveBar, #hubLinks a[href$="#jellyPanel"], #hubLinks a[href$="#quickConnect"]),
+html[data-modules-off~="acoustid"] label:has(#acoustid),
+html[data-modules-off~="listenbrainz"] label:has(#charts) { display:none !important }
+#serviceAccess{margin-top:20px}
+#serviceAccess summary{cursor:pointer;font-weight:650;padding-block:10px}
+#serviceAccess form:not([hidden]),#serviceAccess .grants p{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#serviceAccess :is(input,select,button){min-width:0;max-width:100%;width:auto}
+#serviceAccess code{user-select:all;overflow-wrap:anywhere}

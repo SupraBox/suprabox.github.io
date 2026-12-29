@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><meta name="robots" content="noindex"><script src="/demo/simulation.js"></script><link rel="stylesheet" href="/demo/banner.css"><script src="/demo/static/language.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/demo/static/favicon.svg">
+<title>SupraBox · Mes écoutes</title>
+<link rel="stylesheet" href="/demo/static/style.css">
+<link rel="stylesheet" href="/demo/static/listens-ui.css">
+<header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#c6f885"/><path d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v5" stroke="#14271f" stroke-width="2.8" stroke-linecap="round"/></svg> SupraBox</div><nav class="sections" aria-label="Sections"><a href="/demo/library/">Bibliothèque</a><a href="/demo/playlists/">Playlists</a><a href="/demo/discovery/">Découverte</a><a href="/demo/traitement/">Traitement</a><a href="/demo/settings/">Paramètres</a></nav><div class="live" id="live">Connexion…</div><button type="button" class="themeToggle" aria-label="Activer le thème clair" title="Thème clair">☼</button></div></header>
+<div id="feedback" class="wrap error" role="alert"></div>
+<main class="wrap" id="overview">
+<section id="listens">
+<div class="accountHeading"><div><div class="identity"><span id="listenAvatar"></span><strong id="listenOwner"></strong></div><h1>Mes écoutes</h1></div>
+<div class="listenTools"><button id="listenDevices" hidden>Mes appareils</button><button id="listenProfile">Mon compte</button></div></div>
+<nav class="subtabs" id="listenTabs" aria-label="Mes écoutes"><button data-tab="history">Historique</button><button data-tab="stats">Statistiques</button><button data-tab="sync">Synchronisation</button></nav>
+<p role="status" id="listenMessage"></p>
+<div id="listenBody" hidden>
+<section data-panel="history">
+<div class="listenTools"><h2>Dernières lectures</h2><button id="listenReload">Actualiser</button></div>
+<p id="listenEmpty"></p><ol id="listenRows"></ol><button id="listenMore" hidden>Voir la suite</button>
+</section>
+<section data-panel="stats" hidden><div id="listenStats"></div></section>
+<section data-panel="sync" hidden>
+<div class="listenGrid">
+<section><h2>Historique privé</h2>
+<p>Garde les lectures, les sauts et les arrêts pour personnaliser tes suggestions. Désactiver masque les données et arrête les envois à Jellyfin.</p>
+<label><input type="checkbox" data-service="history"> Conserver mes écoutes</label></section>
+<section id="listenJelly"><h2>Jellyfin</h2><strong id="listenJF"></strong>
+<details><summary>Quick Connect</summary><p>Après Quick Connect, les envois actualisent automatiquement ton profil et tes pistes si nécessaire.</p>
+<p>Une écoute FLAC peut compter sur la copie Jellyfin de la même piste et de la même édition. Si la copie manque ou si plusieurs fichiers correspondent, l’écoute reste dans ton historique SupraBox.</p></details>
+<label><input type="checkbox" data-service="jellyfin"> Déclarer à Jellyfin</label>
+<label><input type="checkbox" data-service="live"> Partager la lecture en direct</label>
+<p>Pour Playback Reporting, Jellyfin reçoit aussi la progression, les pauses et les pistes sautées. Il applique ses propres règles de comptage.</p>
+<a href="/demo/playlists/?connect=1" id="listenConnect">Quick Connect →</a>
+<button id="listenDisconnectJF" hidden>Déconnecter Jellyfin</button></section>
+</div>
+<p id="listenHint"></p>
+<div class="listenTools"><p id="listenQueue"></p><button id="listenFlush" hidden>Reprendre les envois</button></div>
+<button id="listenClear">Effacer mon historique</button>
+</section></div></section>
+</main><script type="application/x-supra" data-supra="/demo/static/navigation.js"></script><script type="application/x-supra" data-supra="/demo/static/listening.js"></script><script type="application/x-supra" data-supra="/demo/static/listens-ui.js"></script></html>

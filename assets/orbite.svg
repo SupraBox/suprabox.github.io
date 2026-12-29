@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<defs><linearGradient id="sky" x2=".15" y2=".95"><stop stop-color="#18226a"/><stop offset=".52" stop-color="#9274f0"/><stop offset=".8" stop-color="#ffb9cf"/></linearGradient>
+<linearGradient id="sand" x2=".15" y2=".85"><stop stop-color="#e99ad7"/><stop offset=".26" stop-color="#6542bd"/><stop offset="1" stop-color="#191955"/></linearGradient>
+<linearGradient id="m" x2=".7" y2="1"><stop stop-color="#fffdd5"/><stop offset=".6" stop-color="#ffc1ed"/><stop offset="1" stop-color="#da9bfd" stop-opacity=".2"/></linearGradient>
+<filter id="g"><feTurbulence baseFrequency=".54" numOctaves="4"/></filter></defs>
+<path fill="url(#sky)" d="M0 0h500v500H0z"/>
+<circle cx="252" cy="202" r="106" fill="url(#m)"/>
+<g fill="none" stroke="#f8d7ff" transform="rotate(-24 250 200)"><ellipse cx="250" cy="200" rx="210" ry="24"/><ellipse cx="250" cy="200" rx="232" ry="32"/></g>
+<circle cx="109" cy="158" r="13" fill="#fff3f4"/>
+<g fill="url(#sand)"><path d="M0 289Q178 189 500 377V500H0"/><path d="M0 393C270 392 284 250 500 272V500H0"/><path d="M0 335Q172 280 500 456V500H0"/><path d="M0 490Q400 325 500 361V500H0"/></g>
+<path filter="url(#g)" opacity=".27" d="M0 0h500v500H0z"/>
+<g fill="#fff5ed" text-anchor="middle" font-family="Arial"><text x="250" y="66" font-size="22" letter-spacing="12">LILA JUNE</text><text x="250" y="456" font-size="54" letter-spacing="13" font-family="Georgia">ORBITE</text></g></svg>

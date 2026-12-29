@@ -1,0 +1,31 @@
+.betaPanel{min-width:0;margin:12px 0 20px;padding:14px 18px;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:14px;overflow-wrap:anywhere}
+.betaPanel>summary{font-size:16px;font-weight:650}
+.betaPanel summary{padding:6px 0;cursor:pointer}
+.betaPanel select{max-width:100%;text-overflow:ellipsis}
+.betaPanel details{border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);padding:5px 0}
+.betaPanel p{margin:8px 0}
+.betaPanel h3{margin:17px 0 8px;font-size:16px}
+.betaActions,.betaVariant{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 0}
+.betaVariant span{flex:1 1 200px;min-width:0}
+.betaVariant strong{flex-basis:100%}
+.betaList,#variantsList{max-height:45vh;overflow:auto;overscroll-behavior:contain;margin:10px 0}
+#migrationStatus:not(:empty){padding:10px 0;font-weight:600}
+@media(max-width:600px){
+ .betaPanel{padding:12px}
+ .betaActions button,.betaPanel select{width:100%;min-height:44px}
+ .libraryTitle .actions{max-width:100%;flex-wrap:wrap}
+}
+.variantTools,.variantHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.variantTools input{flex:1 1 200px;min-width:0}
+#variantsList summary small{display:block;margin:4px 0 0 18px;font-size:13px;font-weight:450}
+.editionGrid,.editionActions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin:12px 0}
+.editionGrid .betaVariant,.editionActions>div{display:flex;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:8px;min-width:0;border:1px solid color-mix(in srgb,currentColor 20%,transparent);background:color-mix(in srgb,currentColor 4%,transparent);border-radius:14px;padding:16px}
+.editionGrid .betaVariant span{flex:auto;font-size:14px}
+.editionActions>div p{flex:1;margin:0 0 8px;line-height:1.45}
+.editionActions a,.editionActions button{display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:14px}
+.editionActions a{padding:0 4px}
+.audioChoice h3{margin:0 0 8px}
+
+.copyReasons{padding-inline-start:20px;line-height:1.55;overflow-wrap:anywhere}
+.copyReasons li::marker{color:var(--green)}
+.editionGrid .betaVariant{overflow-wrap:anywhere}

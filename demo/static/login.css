@@ -1,0 +1,17 @@
+.loginPage{min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 18% 0%,var(--toneWash,#233b32),transparent 65%),var(--toneNight,#101516)}
+.loginCard{width:min(100%,400px);background:var(--tonePanel,#161e20);border:1px solid #81918d55;border-radius:22px;padding:clamp(20px,5vw,36px);box-shadow:0 12px 45px #0001}
+.loginCard h1{margin:22px 0 16px;font-size:30px}
+#loginStatus:not(:empty){margin-bottom:18px}
+.loginCard .brand{justify-content:start}
+.loginCard form,.loginCard label{display:grid;gap:8px;min-width:0}
+.loginCard form{gap:18px}
+.loginCard input,.loginCard button,.loginCard a{width:100%;min-height:46px;font-size:16px}
+.loginCard input{min-width:0}
+.loginCard a{display:block;text-align:center;border-radius:10px;text-decoration:none}
+#externalLogin .primary{background:var(--flash);color:#152019;font-weight:650}
+#externalLogin:not([hidden])+form{margin-top:20px}
+#externalLogin:not([hidden])+form button{background:transparent;color:inherit;border:1px solid #81918d99;box-shadow:none}
+.divider{display:flex;align-items:center;gap:10px;font-size:13px;margin:24px 0;color:inherit}
+.divider::before,.divider::after{content:'';flex:1;background:#81918d66;height:1px}
+body[data-theme=light] .loginCard{background:white}
+body[data-theme=light] #externalLogin .primary{box-shadow:inset 0 0 0 1px var(--deep)}

@@ -1,0 +1,48 @@
+#healthPanel{--audit-line:#354344;--audit-bg:var(--tonePanel,#192022);--audit-surface:var(--tonePanel,#11191b);--audit-active:var(--flash);--audit-text:#132016;overflow-wrap:anywhere}
+body[data-theme="light"] #healthPanel{--audit-line:#d4dfd8;--audit-bg:#fff;--audit-surface:var(--toneDay,#f4f7f4);--audit-active:var(--toneDeep,#285d32);--audit-text:white}
+#healthPanel>summary{font-size:20px;font-weight:650;letter-spacing:-.4px}
+#healthSummary,.auditDate,#healthPanel .auditHint{font-size:13px;font-weight:500;letter-spacing:normal}
+#healthSummary{margin-inline-start:8px}
+.auditLaunch{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--audit-line);padding-top:18px;margin-top:16px}
+.auditLaunch>div:first-child{flex:1 1 420px}
+#healthPanel h3{margin:0 0 6px;font-size:16px}
+#healthPanel p{margin:4px 0}
+#healthPanel .historyActions{margin:0;gap:8px}
+#healthPanel .historyActions button{white-space:normal;flex:auto}
+#auditStatus:not(:empty),#healthPanel .auditNotice{padding:10px 14px;background:var(--audit-surface);border-left:3px solid var(--audit-active);border-radius:4px;margin:12px 0}
+#auditReport{margin-top:16px}
+#healthPanel .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+#healthPanel .stats .card{padding:14px;background:var(--audit-surface);border:1px solid var(--audit-line);border-radius:12px}
+#healthPanel .card b{font-size:22px;font-variant-numeric:tabular-nums}
+#healthPanel .card p{font-size:13px}
+.auditTabs{display:flex;overflow-x:auto;gap:24px;position:sticky;top:var(--tools-bottom,120px);z-index:5;padding:10px 0;background:var(--audit-bg);border-bottom:1px solid var(--audit-line);scrollbar-width:thin}
+#healthPanel .editionHeading b{background:var(--audit-active);color:var(--audit-text)}
+.auditTabs span{margin-left:5px;font-variant-numeric:tabular-nums}
+.auditSection{padding-top:12px;scroll-margin-top:68px}
+#auditReport details{margin:14px 0;border:1px solid var(--audit-line);border-radius:12px}
+#auditReport summary{padding:14px;font-weight:600}
+#auditReport article{padding:16px;border-top:1px solid var(--audit-line)}
+#auditReport article>b{font-size:16px}
+#auditReport [data-folder-batch]{max-width:100%;white-space:normal;margin:8px 8px 6px 0}
+.duplicateVersions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.duplicateEdition{min-width:0;padding:16px;background:var(--audit-surface);border:1px solid var(--audit-line);border-radius:12px;display:flex;flex-direction:column;align-items:flex-start}
+.editionHeading{display:flex;gap:10px;align-items:center}
+.editionHeading b{flex:none;width:26px;height:26px;line-height:26px;text-align:center;border-radius:7px}
+.duplicateEdition code{font-size:13px;white-space:normal;overflow-wrap:anywhere;padding:6px 0 14px}
+.duplicateEdition button{margin-top:auto;max-width:100%;white-space:normal}
+#healthPanel .danger{color:#ffb6ad;background:transparent;border-color:currentColor;font-size:14px}
+body[data-theme="light"] #healthPanel .danger{color:#a02f25}
+#auditReport .confirm{background:var(--audit-bg);border-color:var(--audit-active)}
+@media(max-width:720px){
+ #healthSummary{display:block;margin:4px 0 0}
+ #healthPanel .stats{grid-template-columns:1fr 1fr;gap:8px}
+ #healthPanel .card b{font-size:18px}
+ .duplicateVersions{grid-template-columns:minmax(0,1fr)}
+ .duplicateEdition,#auditReport article,#auditReport summary{padding:12px}
+ .duplicateEdition button{width:100%}
+ #healthPanel .auditTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #healthPanel .auditTabs button{padding:8px 4px;white-space:normal;font-size:13px}
+ .auditSection{scroll-margin-top:106px}
+}
+.duplicateEdition .editCopy{display:block;padding:12px 0;margin-bottom:12px;font-weight:650;border-block:1px solid var(--audit-line)}
+.duplicateEdition :is(a,button){scroll-margin-top:110px}

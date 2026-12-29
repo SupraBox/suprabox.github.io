@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><meta name="robots" content="noindex"><script src="/demo/simulation.js"></script><link rel="stylesheet" href="/demo/banner.css"><script src="/demo/static/language.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/demo/static/favicon.svg">
+<title>SupraBox · Bibliothèque</title>
+<link rel="stylesheet" href="/demo/static/repair.css"><script type="application/x-supra" data-supra="/demo/static/simulation.js"></script><script defer type="application/x-supra" data-supra="/demo/static/repair.js"></script>
+<link rel="stylesheet" href="/demo/static/style.css"><link rel="stylesheet" href="/demo/static/tagDiff.css">
+<link rel="stylesheet" href="/demo/static/library.css"><link rel="stylesheet" href="/demo/static/external-links.css">
+<link rel="stylesheet" href="/demo/static/library-beta.css"><header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#c6f885"/><path d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v5" stroke="#14271f" stroke-width="2.8" stroke-linecap="round"/></svg> SupraBox</div><nav class="sections" aria-label="Sections"><a href="/demo/library/" aria-current="page">Bibliothèque</a><a href="/demo/playlists/">Playlists</a><a href="/demo/discovery/">Découverte</a><a href="/demo/traitement/">Traitement</a><a href="/demo/settings/">Paramètres</a></nav><div class="live" id="live">Connexion…</div><button type="button" class="themeToggle" aria-label="Activer le thème clair" title="Thème clair">☼</button></div></header>
+<div id="feedback" class="wrap error" role="alert"></div>
+<main class="wrap" id="overview">
+<div class="libraryTitle"><h1>Bibliothèque</h1><div class="actions"><button type="button" id="likedOpen" aria-expanded="false" aria-controls="likedPanel"></button><button id="variantsOpen" hidden aria-expanded="false" aria-controls="variantsPanel">Comparer les éditions</button><button id="correctMany">Corriger les tags</button><a href="/">Tableau de bord →</a></div></div>
+<section id="likedPanel" hidden aria-labelledby="likedOpen">
+<div class="actions" id="likedActions"></div><p role="status" id="likedStatus"></p>
+<div id="likedTracks"></div><div id="likedIssues"></div></section>
+<section class="betaPanel" id="variantsPanel" hidden>
+<p id="editionGuide"></p><div class="variantTools"><label>Afficher <select id="variantFilter"><option value="all">Toutes les éditions</option><option value="distinct">Parutions distinctes</option><option value="remaster">Mention remaster</option><option value="incomplete">Albums incomplets</option><option value="conflict">Écarts MusicBrainz</option></select></label><input id="variantSearch" type="search" aria-label="Artiste ou album"></div>
+<p id="variantsCount" role="status"></p><div id="variantsList"></div>
+<a href="/demo/maintenance/?migration=1">Migration globale Opus / MP3 →</a>
+</section>
+<div id="status" role="status"></div>
+<div id="libraryTools"><section class="tools"><nav class="subtabs" id="filters" aria-label="Filtres de la bibliothèque"></nav><input id="query" type="search" aria-label="Rechercher" placeholder="Artiste, album, format…"></section>
+<div class="criteria"><select id="sort" aria-label="Trier les albums"><option value="artist">Artiste et album</option><option value="rating">Meilleures notes · 10 votes ou plus</option><option value="plays">Plus écoutés</option><option value="listeners">Plus d’auditeurs</option><option value="year">Année décroissante</option><option value="added">Ajouts récents</option></select>
+<label>Qualité audio <select id="quality">
+<option value="">Tous les fichiers</option><option value="low">Débit insuffisant</option>
+<option value="rate">Sous 44,1 kHz</option>
+<option value="bits">FLAC sous 16 bits</option><option value="mono">Mono</option>
+</select></label><a id="harmonizeLink" hidden href="/demo/maintenance/?harmonize=1">Harmoniser les éditions →</a><p id="threshold"></p></div>
+</div><div id="browse"><aside><small>ARTISTES</small><div id="artists"></div></aside><section><div id="selection" role="status" aria-atomic="true"></div><div id="grid"></div></section>
+<nav id="alphabet" aria-label="Aller à une lettre"></nav>
+</div><div id="initial" hidden aria-hidden="true"></div>
+<footer>SupraBox 1.3.3 &nbsp; · &nbsp; Archives FLAC et bibliothèque Jellyfin</footer>
+</main>
+<section class="wrap page" hidden id="album"><div class="albumReturn"><button data-back aria-label="Retour à la bibliothèque" title="Retour à la bibliothèque">←<span> Bibliothèque</span></button>
+<button type="button" id="albumMode" hidden aria-pressed="false" aria-controls="info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Maintenance<i aria-hidden="true"></i></button></div><div id="info"></div></section>
+<section class="wrap page" hidden id="tags"><button data-back>← Album</button><div id="values"></div></section>
+<section class="wrap page" hidden id="review"><button data-back>← Retour</button><div id="reviewBody"></div></section>
+<section class="wrap page" hidden id="correct"><button data-back>← Retour</button>
+<h1 id="metadataHeading">Modifier les métadonnées</h1>
+<div id="correctBody"></div></section>
+<dialog id="removeDialog" aria-labelledby="removeHeading">
+<h2 id="removeHeading">Retirer cet album de la collection ?</h2><strong id="removeTitle"></strong>
+<p>Seuls les fichiers cochés seront retirés. Tu pourras les restaurer depuis la corbeille. Les pochettes externes et les dossiers restent en place.</p>
+<div id="removeList"></div><strong id="removeCount" role="status"></strong><p id="removeError" role="alert"></p>
+<div class="actions"><button id="removeCancel" autofocus>Annuler</button><button class="danger" id="removeConfirm">Mettre à la corbeille</button></div></dialog>
+<script type="application/x-supra" data-supra="/demo/static/navigation.js"></script><script type="application/x-supra" data-supra="/demo/static/tagDiff.js"></script>
+<script type="application/x-supra" data-supra="/demo/static/editions.js"></script><script type="application/x-supra" data-supra="/demo/static/hearts.js"></script><script type="application/x-supra" data-supra="/demo/static/library.js"></script><script type="application/x-supra" data-supra="/demo/static/community.js"></script><script type="application/x-supra" data-supra="/demo/static/trash.js"></script><script type="application/x-supra" data-supra="/demo/static/corrections.js"></script>
+<dialog id="externalLinks" aria-labelledby="externalTitle">
+<form method="dialog"><button autofocus>Fermer</button></form>
+<small id="externalKind"></small><h2 id="externalTitle">Liens externes</h2>
+<p id="externalStatus" role="status"></p>
+<div id="externalList"></div>
+<details hidden><summary>Choisir et ordonner mes services</summary>
+<p>Ce choix s’applique aux albums et aux artistes de ton profil.</p>
+<div id="externalOptions"></div><button id="externalSave">Enregistrer</button>
+<p role="alert"></p></details>
+</dialog>
+<script type="application/x-supra" data-supra="/demo/static/external-links.js"></script><script type="application/x-supra" data-supra="/demo/static/library-beta.js"></script></html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><meta name="robots" content="noindex"><script src="/demo/simulation.js"></script><link rel="stylesheet" href="/demo/banner.css"><script src="/demo/static/language.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/demo/static/favicon.svg">
+<title>SupraBox · Utilisateurs et accès</title>
+<link rel="stylesheet" href="/demo/static/style.css">
+<link rel="stylesheet" href="/demo/static/users.css"><body class="accessPage"><header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#c6f885"/><path d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v5" stroke="#14271f" stroke-width="2.8" stroke-linecap="round"/></svg> SupraBox</div><nav class="sections" aria-label="Sections"><a href="/demo/library/">Bibliothèque</a><a href="/demo/playlists/">Playlists</a><a href="/demo/discovery/">Découverte</a><a href="/demo/traitement/">Traitement</a><a href="/demo/settings/" aria-current="page">Paramètres</a></nav><div class="live" id="live">Connexion…</div><button type="button" class="themeToggle" aria-label="Activer le thème clair" title="Thème clair">☼</button></div></header>
+<div id="feedback" class="wrap error" role="alert"></div>
+<main id="overview" class="wrap">
+<nav class="subnav" aria-label="Paramètres"><a href="/demo/settings/" id="configLink">Configuration</a><a href="/demo/settings/?section=integrations" id="integrationsLink">Intégrations</a><a href="/demo/settings/?section=extensions" id="extensionsLink">Extensions</a><a href="/demo/settings/?section=metadata" id="metadataLink">Métadonnées</a><a href="/demo/settings/?section=intelligence" id="intelligenceLink">Intelligence musicale</a><a href="/demo/settings/?section=schedule">Planification</a><a href="/demo/storage/">Stockage</a><a href="/demo/performance/">Performances</a><a href="/demo/users/" aria-current="page">Utilisateurs et accès</a></nav>
+<h1>Utilisateurs et accès</h1>
+<section id="accessNotice" role="status"><p>Vérification des droits…</p><a href="/" hidden>Retour au tableau de bord</a></section>
+<div id="accessMain" hidden>
+<nav class="subtabs" id="accessTabs" aria-label="Gestion des accès"><button aria-controls="accounts" aria-pressed="true">Utilisateurs</button><button aria-controls="oidc" aria-pressed="false">Connexion unique</button></nav>
+<section id="accounts" class="accessCard">
+<div class="accountHead"><h2>Comptes</h2><button class="primary" id="createUser">Ajouter un compte</button></div>
+<p id="accountStatus" role="status"></p><button id="retryUsers" hidden>Réessayer</button>
+<div id="userList"></div>
+</section>
+<section id="oidc" class="accessCard" hidden>
+<div class="accountHead"><h2>Authelia</h2><strong id="oidcState"></strong></div>
+<p>Authelia devient le mode de connexion par défaut dès son activation. Vérifie que ton compte aura les droits administrateur.</p>
+<p id="localAccess"></p>
+<p id="oidcAttempt" hidden></p>
+<p id="httpsTip" hidden>Ouvre SupraBox en HTTPS pour saisir un secret, tester et enregistrer Authelia.</p>
+<button id="retryOidc" hidden>Réessayer</button>
+<form id="oidcForm" autocomplete="off">
+<fieldset disabled>
+<legend>Client OpenID Connect</legend>
+<div class="accessFields">
+<label>Émetteur HTTPS<input name="issuer" type="url" required pattern="https://.+" placeholder="https://auth.example.org"></label>
+<label>Identifiant client<input name="clientId" required spellcheck="false"></label>
+<label class="wide">Secret client<input name="clientSecret" type="password" autocomplete="new-password" aria-describedby="secretTip"><span id="secretTip"></span><span>Utilise le Random Password original. Le Digest PBKDF2 reste dans Authelia.</span></label>
+<div class="wide"><label for="redirectUri">Adresse de retour HTTPS à déclarer dans Authelia</label>
+<div class="copyField"><input id="redirectUri" name="redirectUri" type="url" required pattern="https://.+/auth/oidc/callback"><button type="button" id="copyUri">Copier</button></div></div>
+</div>
+<h3>Accès et groupes</h3>
+<div class="accessFields">
+<label>Groupe requis<input name="allowedGroup"><span>Vide pour ne pas filtrer par groupe.</span></label>
+<label>Groupe administrateur<input name="adminGroup"><span>Vide pour ne jamais élever les droits.</span></label>
+<label class="check wide"><input type="checkbox" name="autoCreate">Créer les comptes au premier accès autorisé</label>
+<label class="check wide"><input type="checkbox" name="syncRoles">Synchroniser les rôles depuis les groupes à chaque connexion</label>
+</div>
+<p>Sans création automatique, ajoute le compte Authelia ou lie son identité à un utilisateur local avant sa première connexion.</p>
+<label class="check"><input type="checkbox" name="enabled">Activer la connexion Authelia à l’enregistrement</label>
+<p>Le test vérifie l’émetteur et ses clés. Il ne valide ni le secret ni les groupes d’un utilisateur.</p>
+<div class="actions"><button type="button" id="testOidc">Tester la configuration</button><button id="saveOidc" class="primary" disabled>Enregistrer</button><button type="button" id="disableOidc" hidden>Désactiver sans test</button></div>
+</fieldset></form>
+<p id="oidcStatus" role="status"></p>
+</section></div></main>
+<dialog id="userDialog" aria-labelledby="userHeading">
+<form id="userForm" autocomplete="off">
+<div class="accountHead"><h2 id="userHeading"></h2><button type="button" aria-label="Fermer" id="closeUser">×</button></div>
+<p id="userInfo"></p>
+<label>Action<select name="action"></select></label>
+<label>Identifiant<input name="username" autocomplete="off" required></label>
+<label>Rôle<select name="role"><option value="user">Utilisateur</option><option value="admin">Administrateur</option></select></label>
+<label>Nouveau mot de passe<input name="password" type="password" autocomplete="new-password" minlength="16" required><span>16 caractères minimum.</span></label>
+<label>Émetteur HTTPS<input name="issuer" type="url" pattern="https://.+" required></label>
+<label>Sujet OpenID Connect (sub)<input name="subject" required autocomplete="off"></label>
+<p id="actionHint"></p>
+<label hidden>Recopie le nom du compte pour confirmer<input name="confirmName" disabled required autocomplete="off" autocapitalize="off" spellcheck="false"></label><p id="userError" role="alert"></p>
+<div class="actions"><button type="button" id="cancelUser">Annuler</button><button type="submit" class="primary" id="saveUser">Confirmer</button></div>
+</form></dialog>
+<script type="application/x-supra" data-supra="/demo/static/navigation.js"></script><script type="application/x-supra" data-supra="/demo/static/users.js"></script></body></html>

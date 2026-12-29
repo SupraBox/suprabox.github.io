@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'"><meta name="robots" content="noindex"><script src="/demo/simulation.js"></script><link rel="stylesheet" href="/demo/banner.css"><script src="/demo/static/language.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/demo/static/favicon.svg">
+<title>SupraBox · Tableau de bord</title>
+<link rel="stylesheet" href="/demo/static/style.css">
+<link rel="stylesheet" href="/demo/static/library.css"><link rel="stylesheet" href="/demo/static/dashboard.css"><link rel="stylesheet" href="/demo/static/listens-ui.css"><header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#c6f885"/><path d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v5" stroke="#14271f" stroke-width="2.8" stroke-linecap="round"/></svg> SupraBox</div><nav class="sections" aria-label="Sections"><a href="/demo/library/">Bibliothèque</a><a href="/demo/playlists/">Playlists</a><a href="/demo/discovery/">Découverte</a><a href="/demo/traitement/">Traitement</a><a href="/demo/settings/">Paramètres</a></nav><div class="live" id="live">Connexion…</div><button type="button" class="themeToggle" aria-label="Activer le thème clair" title="Thème clair">☼</button></div></header>
+<div id="feedback" class="wrap error" role="alert"></div>
+<main class="wrap" id="overview">
+<div class="homeTitle"><h1 id="welcome"></h1><a href="/demo/library/" id="collectionSize"></a></div>
+<div class="launchGrid">
+<section id="featured"><div><span id="featureKind"></span><h2 id="featureName"></h2><button class="primary" id="startMusic" hidden></button></div><div id="coverStack" aria-hidden="true"></div></section>
+<button id="openTempo" aria-expanded="false" aria-controls="tempoArea"><strong id="tempoTitle"></strong><span id="tempoCopy"></span><span class="meterArt" aria-hidden="true"></span></button>
+</div>
+<section id="tempoArea" hidden><div class="dashHead"><h2 tabindex="-1" id="tempoHeading"></h2><button id="closeTempo">×</button></div><p id="tempoUnit" role="status"></p><div id="tempoBars"></div></section>
+<section id="playedRail" hidden><div class="dashHead"><h2>Récemment écoutés</h2><a href="/demo/account/">Tout l’historique →</a></div><div id="playedItems"></div></section>
+<nav class="dashShortcuts" aria-label="Accès rapide"><button data-jump="personalTitle">Écoutes et découvertes ↓</button><button data-jump="followTitle">Suivi de la bibliothèque ↓</button></nav>
+<section id="adminHome">
+<div class="hero"><div><h2 id="adminTitle"></h2><p id="subtitle"></p></div><a href="/demo/settings/?section=schedule" id="scheduleLink"></a><button id="scan" disabled>↻ Actualiser l’index</button></div>
+<p id="progress" role="status"></p>
+<section class="stats" id="stats" aria-label="Collection"></section>
+<a href="/demo/traitement/" id="imports">Import</a>
+<a id="batchLink" href="/demo/maintenance/" hidden><div><b id="batchTitle"></b><span id="batchInfo"></span></div><progress id="batchProgress" aria-label="Progression de la maintenance"></progress><b>Maintenance →</b></a>
+</section>
+<div class="dashLayout"><div class="musicArea">
+<section><div class="dashHead"><h2>Ajouts récents</h2><a href="/demo/library/?sort=added">Tout voir →</a></div><div id="recent"></div></section>
+<section id="homeMix" aria-labelledby="mixTitle">
+<div class="dashHead"><h2 id="mixTitle">Fait pour toi</h2><a href="/demo/playlists/">Créer ma playlist →</a></div>
+<div id="mixCards"></div>
+<div class="mixFoot"><span id="mixStatus" role="status">Recherche de playlists…</span>
+<button id="mixRetry" hidden>Réessayer</button>
+<div id="mixControls" hidden>
+<button id="mixPrev" aria-label="Playlist précédente" aria-controls="mixCards">←</button>
+<button id="mixNext" aria-label="Playlist suivante" aria-controls="mixCards">→</button>
+</div></div>
+</section>
+<section class="personalArea">
+<div class="dashHead"><h2 id="personalTitle" tabindex="-1">Écoutes et découvertes</h2><select id="profile" aria-label="Profil musical"></select></div>
+<p id="profileNote" role="status"></p>
+<div class="dashHead"><h3>Nouveautés à découvrir</h3><a href="/demo/discovery/">Découverte →</a></div>
+<div id="releases"></div>
+<div id="listening"><section><h3>Dernières écoutes Jellyfin</h3><ol id="recentPlays"></ol></section>
+<section><h3>Artistes les plus écoutés</h3><ol id="topArtists"></ol></section></div>
+</section></div>
+<section class="dashSide"><h2 id="followTitle" tabindex="-1">Suivi de la bibliothèque</h2>
+<a href="/demo/maintenance/?panel=health" id="health">Santé de la bibliothèque</a>
+<a href="/demo/library/?filter=titles" id="mismatches">Titres différents</a>
+<a href="/demo/storage/" id="storage">Stockage</a>
+<a href="/demo/maintenance/?panel=sync" id="syncLink">Notes et écoutes</a>
+<div id="notifications"></div>
+<details id="readErrors" hidden><summary></summary><div></div></details></section>
+</div><section id="insights" aria-label="Analyse de la collection">
+<p role="status" id="insightState">Chargement des statistiques…</p>
+<button id="retryStats" hidden>Réessayer</button>
+<div id="charts" hidden>
+<section class="chart">
+<div class="dashHead"><h2>Évolution</h2><select id="metric" aria-label="Indicateur suivi">
+<option value="albums">Albums</option><option value="artists">Artistes</option><option value="tracks">Pistes</option><option value="files">Fichiers</option><option value="health">Santé (%)</option><option value="flacBytes">Volume FLAC</option><option value="opusBytes">Volume Opus</option></select></div>
+<div class="dashHead"><output id="trendValue" for="point"></output><select id="period" aria-label="Période">
+<option value="30">30 jours</option><option value="90">90 jours</option><option value="0">Tout</option></select></div>
+<div id="trend"></div><input id="point" type="range" min="0" aria-label="Relevé de la collection" hidden>
+<p id="trendNote"></p>
+</section>
+<section class="chart"><div class="dashHead"><h2>Répartition</h2><select id="dimension" aria-label="Répartition par">
+<option value="genres">Genres</option><option value="tempo">Tempo et énergie</option><option value="decades">Décennies</option><option value="formats">Formats</option><option value="resolutions">Résolutions</option><option value="bitrates">Débits</option></select></div>
+<p id="barUnit"></p><div id="bars"></div><button id="moreBars" hidden></button></section>
+<div id="volumes"><div id="pairs"></div><div id="disks"></div></div>
+</div></section>
+</main><script type="application/x-supra" data-supra="/demo/static/navigation.js"></script><script type="application/x-supra" data-supra="/demo/static/zone.js"></script><script type="application/x-supra" data-supra="/demo/static/dashboard.js"></script><script type="application/x-supra" data-supra="/demo/static/listening.js"></script></html>
