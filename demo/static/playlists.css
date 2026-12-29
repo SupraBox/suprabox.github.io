@@ -89,7 +89,10 @@ body[data-theme=light] .composer{--plAccent:var(--toneDeep,#205e32);--plWash:var
 @media(max-width:780px){
  .composer{grid-template-columns:minmax(0,1fr)}
  .plChoices{display:contents}
- #savedLists{grid-row:3;margin:0}
+ #savedLists{grid-row:1;margin:0}
+ .plChoices:has(#savedLists:not([hidden])) ~ #editor{grid-row:3}
+ #criteria{grid-row:2}
+ #savedLists[hidden]+#criteria{grid-row:1}
  #editor{grid-row:2}
  #plSession{grid-row:4}
 }
@@ -130,3 +133,19 @@ body[data-theme=light] .composer{--plAccent:var(--toneDeep,#205e32);--plWash:var
 .composer.connectOnly{display:block;max-width:760px;margin:0 auto}
 .composer.connectOnly>:not(#plSession){display:none}
 .composer.connectOnly #plSession{align-items:flex-start}
+#savedLists{margin:0 0 16px}
+#savedLists .savedHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#savedLists h2{margin:0;font-size:18px}
+#newPlaylist{color:var(--plAccent);background:var(--plWash);border:none}
+#findPlaylist{width:100%;min-width:0}
+#drafts{max-height:34vh;overflow:auto}
+#drafts button{white-space:normal;overflow-wrap:anywhere}
+#drafts small{display:block;color:var(--plAccent);margin-top:4px}
+#criteria,#editor #heading{scroll-margin-top:96px}
+@media(max-width:780px){
+ .plChoices:has(#criteria[hidden]) ~ #editor{grid-row:2}
+}
+
+#personalLists:has(#criteria[hidden]) #editor :is(.plGuide,.plStage,.plLocal){display:none}
+#personalLists:has(#criteria[hidden]) #editor #notice{margin-bottom:0}
+#criteria[hidden],#savedLists[hidden]{display:none}

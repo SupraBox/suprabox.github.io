@@ -4,10 +4,19 @@
  const jellyEnabled=window.supraModules?.jellyfin!==false
  if(!jellyEnabled){
   document.getElementById('plSession').hidden=true
-  document.querySelector('.plLocal').textContent=uiText('Retrouve ta playlist dans tes brouillons.','Find your playlist in your drafts.')
+  document.querySelector('.plLocal').textContent=uiText('Retrouve ta playlist dans Mes playlists.','Find your playlist in My playlists.')
  }
  // Translate only known API messages, never device names or music metadata.
  const messages={
+  'Vérifie les playlists privées dans Paramètres → Jellyfin pour cette version du serveur.':'Check private playlists in Settings → Jellyfin for this server version.',
+  'Connecte ton compte Jellyfin avec Quick Connect.':'Connect your Jellyfin account using Quick Connect.',
+  'Choisis ta bibliothèque ou ton propre profil et vérifie ta liaison Jellyfin.':'Choose your library or your own profile and check your Jellyfin link.',
+  'Ce nom existe déjà dans Jellyfin. Renomme ta playlist SupraBox avant de réessayer.':'This name already exists in Jellyfin. Rename your SupraBox playlist and try again.',
+  'Création non confirmée. Vérifie la liaison dans la synchronisation manuelle avant de réessayer.':'Creation unconfirmed. Verify the link in manual sync before retrying.',
+  'Certaines pistes sont absentes, ambiguës ou en double. Vérifie la simulation Jellyfin.':'Some tracks are missing, ambiguous or duplicated. Review the Jellyfin preview.',
+  'La playlist a changé. Compare les versions dans la synchronisation manuelle.':'The playlist has changed. Compare versions in manual sync.',
+  'La sélection a changé. Rouvre ta playlist.':'The selection has changed. Reopen your playlist.',
+  'Impossible de vérifier la playlist privée Jellyfin. Vérifie la connexion et les droits.':'Could not verify the private Jellyfin playlist. Check the connection and permissions.',
   'Connexion Jellyfin indisponible. Réessaie plus tard.':'Jellyfin connection unavailable. Try again later.',
   'Quick Connect nécessite HTTPS. Pour un réseau de confiance, consulte Paramètres → Quick Connect.':'Quick Connect requires HTTPS. For trusted networks, see Settings → Quick Connect.',
   'Code expiré ou refusé par Jellyfin. Demande un nouveau code.':'Code expired or rejected by Jellyfin. Request a new code.',
@@ -96,6 +105,7 @@
  function clear(){
   cancelAI()
   current=null
+  $('drafts').querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false')
   original=null
   excluded=[];pinned=[];examples=[]
   $('playlist').replaceChildren()
@@ -114,7 +124,8 @@
   const count=Number($('intent').selectedOptions[0]?.dataset.count)
   if(count)hint(count===1?uiText('1 titre compatible dans ta bibliothèque.','1 matching track in your library.'):count+uiText(' titres compatibles dans ta bibliothèque.',' matching tracks in your library.'))
  }
- async function refreshSuggestions(preferred=current?.name||''){
+ const refreshingProfiles=new Map()
+ async function refreshSuggestions(preferred=current?.name||'',retried=false){
   if(!catalog.adaptive)return
   cancelAI()
   const ticket=++suggestionRequest,profileIds=profiles(),select=$('intent')
@@ -137,7 +148,7 @@
    if(preferred&&[...select.options].some(o=>o.value===preferred))select.value=preferred
    select.disabled=false
    $('generate').disabled=false
-   hint(uiText('Ambiance du brouillon enregistré.','Mood from saved draft.'))
+   hint(uiText('Ambiance de la playlist enregistrée.','Mood from saved playlist.'))
    describe()
    if(entry){
     const params=entry
@@ -158,14 +169,38 @@
     if(active===generation&&ticket===suggestionRequest&&!current)preview(extra)
    }
   }catch(e){
-   if(ticket===suggestionRequest)hint(e.message)
+   if(ticket!==suggestionRequest)return
+   hint(e.message)
+   if(e.message.includes('Actualise les écoutes du profil')&&profileIds.length===1&&profileIds[0]!=='local'){
+    const node=$('intentHint')
+    const id=profileIds[0]
+    const retry=()=>{
+     if(ticket!==suggestionRequest)return
+     hint(uiText('Actualisation Jellyfin impossible. ','Jellyfin refresh failed. '))
+     const sync=add(node,'button',uiText('Réessayer','Retry'))
+     sync.type='button'
+     sync.onclick=()=>refreshSuggestions(preferred)
+    }
+    if(retried)return retry()
+    hint(uiText('Actualisation des écoutes Jellyfin…','Refreshing Jellyfin listening data…'))
+    if(!refreshingProfiles.has(id)){
+     const task=fetch('/discover/sync?profile='+encodeURIComponent(id),{method:'POST',headers:{'X-SupraBox':csrf,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(90000)})
+      .then(res=>res.status===204).catch(()=>false).finally(()=>refreshingProfiles.delete(id))
+     refreshingProfiles.set(id,task)
+    }
+    const ok=await refreshingProfiles.get(id)
+    if(ticket!==suggestionRequest)return
+    if(!ok)return retry()
+    $('aiStatus').textContent=''
+    await refreshSuggestions(preferred,true)
+   }
   }
  }
  $('interpret').onclick=async()=>{
   const prompt=$('wish').value.trim(),profileIds=profiles()
   const status=$('aiStatus')
   if(!profileIds.length||!prompt||!$('intent').value){
-   status.textContent=uiText('Choisis un profil avec des titres disponibles et décris ta playlist.','Choose a profile with available tracks and describe your playlist.')
+   status.textContent=!profileIds.length?uiText('Choisis un profil.','Choose a profile.'):!prompt?uiText('Décris ta playlist.','Describe your playlist.'):$('intentHint').innerText
    return
   }
   const active=++generation
@@ -200,7 +235,7 @@
  $('criteria').oninput=e=>{
   if(e.target===$('wish')){cancelAI();return}
   clear()
-  if(e.target.name==='playlistProfile'){$('wish').value='';refreshSuggestions()}
+  if(e.target.name==='playlistProfile')refreshSuggestions()
   if(e.target===$('intent'))describe()
  }
  $('criteria').onsubmit=e=>{e.preventDefault();preview({},undefined,{fresh:true})}
@@ -220,11 +255,29 @@
    draw(focusIndex)
   })
  }
+ const search=$('findPlaylist')
+ const fold=text=>String(text).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+ $('savedLabel').textContent=uiText('Enregistrées','Saved playlists')
+ search.placeholder=uiText('Playlist, artiste ou titre','Playlist, artist or track')
+ search.setAttribute('aria-label',search.placeholder)
+ search.removeAttribute('aria-labelledby')
+ search.oninput=drafts
+ $('newPlaylist').textContent=uiText('+ Créer une playlist','+ Create playlist')
+ $('newPlaylist').onclick=()=>{
+  clear()
+  $('criteria').hidden=false
+  $('criteria').reset()
+  showProfiles()
+  $('criteria').scrollIntoView({block:'start'})
+  $('participants').querySelector('input')?.focus({preventScroll:true})
+ }
  function drafts(){
   const target=$('drafts')
   target.replaceChildren()
-  if(!catalog.drafts.length)add(target,'p',uiText('Aucun brouillon enregistré.','No saved drafts.'))
+  $('savedLists').hidden=!catalog.drafts.length
+  const query=fold(search.value.trim())
   for(const d of catalog.drafts){
+   if(query&&![d.name,d.title,...d.tracks.flatMap(t=>[t.artist,t.title])].some(v=>v&&fold(v).includes(query)))continue
    const names=catalog.profiles.filter(p=>d.profileIds.includes(p.id)).map(p=>p.name||p.label).join(', ')
    const open=button(target,(d.title||d.name)+' · '+d.tracks.length+uiText(' titres · ',' tracks · ')+names,()=>{
     clear()
@@ -233,6 +286,7 @@
     $('amount').value=d.count||requests.get(d)?.count||d.tracks.length
     $('generate').disabled=false
     current=d
+    $('criteria').hidden=true
     refreshSuggestions(d.name)
     saved=true
     draw()
@@ -246,7 +300,14 @@
     })
    })
    open.dataset.draft=d.draftId
+   open.setAttribute('aria-pressed',String(d.draftId===current?.draftId))
+   if(catalog.dynamic?.[d.draftId]?.days)add(open,'small',uiText('Rotation active','Rotation on'))
+   open.addEventListener('click',()=>{
+    for(const b of target.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===open))
+    $('heading').focus()
+   })
   }
+  if(!target.children.length)add(target,'p',uiText('Aucune playlist trouvée.','No playlists found.'))
  }
  function play(list,append=false){
   playSelection(list.map(t=>({...t,files:t.files?.length?t.files:[{id:t.fileId,codec:t.codec||'Audio',seconds:t.durationMs/1000}]})),append)
@@ -257,6 +318,8 @@
    if(catalog.dynamic?.[current.draftId])catalog.dynamic[current.draftId]={history:catalog.dynamic[current.draftId].history}
    original=null
    saved=true
+   $('criteria').hidden=true
+   search.value=''
    catalog.drafts=[current,...catalog.drafts.filter(d=>d.draftId!==current.draftId)]
    drafts()
    draw()
@@ -444,17 +507,18 @@
   const rate=field(uiText('Renouvellement cible (%)','Target rotation (%)'),'number',state.rate??30,0,100)
   const recent=field(uiText('Écoutes à éviter (jours)','Avoid recent plays (days)'),'number',state.recent??0,0,365)
   add(panel,'p',uiText('Le serveur renouvelle la sélection même navigateur fermé. Les titres épinglés restent prioritaires. Le nombre de nouveautés dépend des titres disponibles.','The server refreshes the selection even when the browser is closed. Pinned tracks take priority. The number of new tracks depends on availability.'))
-  const historyNote=add(panel,'p',uiText('Zéro jour désactive l’exclusion. Les autres valeurs nécessitent ton historique personnel. La rotation remplace la proposition du vendredi.','Zero days disables the exclusion. Other values require listening history. Rotation replaces the Friday suggestion.'))
+  const historyNote=add(panel,'p',uiText('Le taux vise les titres non épinglés. Les écoutes récentes sont exclues en priorité, même au-delà de cette cible. Zéro jour désactive l’exclusion. Les autres valeurs nécessitent ton historique personnel. La rotation remplace la proposition du vendredi.','The target applies to unpinned tracks. Recent plays are excluded first, even above this target. Zero days disables the exclusion. Other values require listening history. Rotation replaces the Friday suggestion.'))
   add(historyNote,'a',uiText(' Gérer mon historique →',' Manage my history →')).href=syncUrl
   const remote=jellyEnabled?field(uiText('Actualiser aussi la playlist privée Jellyfin','Also update the private Jellyfin playlist'),'checkbox',state.remote):{checked:false}
   if(jellyEnabled&&state.remote)add(panel,'p',state.untilUnlinked?uiText('Envoi autorisé jusqu’à dissociation.','Updates allowed until unlinked.'):uiText('Envoi autorisé 30 jours à partir de la dernière configuration.','Updates allowed for 30 days after the last configuration.'))
-  if(jellyEnabled)add(panel,'p',uiText('Synchronise cette version manuellement une première fois. Avec une liaison permanente, tu peux ensuite autoriser les envois jusqu’à dissociation. Avec une session temporaire, l’autorisation dure 30 jours et nécessite une session active.','Sync this version manually once. With a permanent link, you can then allow updates until you unlink. With a temporary session, permission lasts 30 days and requires an active session.'))
+  if(jellyEnabled)add(panel,'p',uiText('Sans liaison existante, SupraBox crée une playlist privée à ton nom dans Jellyfin. Un nom déjà pris bloque la création.','If not linked yet, SupraBox creates a private playlist in your Jellyfin account. An existing name blocks creation.'))
   const actions=add(panel,'div','','plActions')
   button(actions,active?uiText('Enregistrer la rotation','Save rotation'):uiText('Activer la rotation','Enable rotation'),()=>{
    if(![count,rate,recent].every(i=>i.reportValidity()))return
+   if(remote.checked&&!valid(session))return feedback(uiText('Connecte ton compte Jellyfin avec Quick Connect.','Connect your Jellyfin account using Quick Connect.'))
    const untilUnlinked=remote.checked&&valid(session)&&session.persistent===true
-   if(remote.checked&&!confirm(uiText('Autoriser ','Allow ')+(untilUnlinked?uiText('jusqu’à dissociation','until unlinked'):uiText('pendant 30 jours','for 30 days'))+uiText(' le remplacement automatique des titres dans la playlist privée Jellyfin déjà associée, y compris lors des restaurations ?',' automatic replacement of tracks in the linked private Jellyfin playlist, including during restores?')))return
-   run(()=>change('configure',{days:+days.value,count:+count.value,rate:+rate.value,recent:+recent.value,remote:remote.checked,confirm:remote.checked,untilUnlinked}))
+   if(remote.checked&&!confirm('« '+(current.title||current.name)+' » · '+uiText('Autoriser ','Allow ')+(untilUnlinked?uiText('jusqu’à dissociation','until unlinked'):uiText('pendant 30 jours','for 30 days'))+uiText(' la création si nécessaire et la mise à jour automatique de cette playlist privée Jellyfin, y compris lors des restaurations ?',' creation if needed and automatic updates to this private Jellyfin playlist, including during restores?')))return
+   run(()=>change('configure',{days:+days.value,count:+count.value,rate:+rate.value,recent:+recent.value,remote:remote.checked,confirm:remote.checked,createPrivate:remote.checked,untilUnlinked}))
   })
   if(active){
    button(actions,uiText('Renouveler maintenant','Refresh now'),()=>run(()=>change('now')))
@@ -492,7 +556,7 @@
    const enabled=add(toggle,'input','')
    enabled.type='checkbox'
    enabled.checked=!!catalog.weekly?.[key]
-   toggle.append(uiText(' Proposer une sélection chaque vendredi à l’ouverture du brouillon',' Suggest a selection every Friday when opening the draft'))
+   toggle.append(uiText(' Proposer une sélection chaque vendredi à l’ouverture de la playlist',' Suggest a selection every Friday when opening the playlist'))
    enabled.onchange=()=>run(async()=>{
     try{
      await api('/weekly',{...ref(),enabled:enabled.checked,weekday:4,discovery:+slider.value})
@@ -522,7 +586,7 @@
    }
   }
   add(box,'p',uiText('La version enregistrée reste intacte jusqu’à ta validation.','The saved version will stay intact until you confirm.'))
-  button(box,uiText('Revenir au brouillon','Back to draft'),()=>{
+  button(box,uiText('Revenir à la playlist','Back to playlist'),()=>{
    current=original.draft
    ;({excluded,pinned,examples}=original)
    original=null
@@ -862,6 +926,11 @@
   clear()
   if(!catalog.profiles.length)$('notice').textContent=uiText('Aucun profil autorisé.','No authorized profile.')
   drafts()
+  $('criteria').hidden=!!catalog.drafts.length&&!entry?.has('intent')&&!entry?.has('profile')
+  if($('criteria').hidden){
+   $('heading').textContent=uiText('Quelle playlist veux-tu écouter ?','Which playlist would you like to play?')
+   $('notice').textContent=uiText('Ouvre une playlist enregistrée ou crée une nouvelle sélection.','Open a saved playlist or create a new selection.')
+  }
   const selected=entry?.get('draft')
   if(selected&&/^[a-f0-9]{32}$/.test(selected)){
    $('drafts').querySelector('[data-draft="'+selected+'"]')?.click()

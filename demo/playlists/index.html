@@ -17,6 +17,10 @@
 <p>SupraBox propose des titres de ta bibliothèque selon le profil et l’ambiance choisis. Tu gardes la main sur la liste finale.</p></div></div>
 <div class="composer">
 <div class="plChoices">
+<section class="plBox" id="savedLists" hidden>
+<div class="savedHead"><h2 id="savedLabel"></h2><button type="button" id="newPlaylist"></button></div>
+<input type="search" id="findPlaylist" aria-labelledby="savedLabel">
+<div id="drafts" aria-live="polite"></div></section>
 <form id="criteria" class="plBox">
 <fieldset><legend><span class="plNum">1</span> Choisir le profil</legend><div id="participants"></div></fieldset>
 <p class="plConsent">Pour une playlist commune, chaque profil doit donner son accord.</p>
@@ -34,7 +38,7 @@
 <label>Nombre de titres<input id="amount" type="number" min="1" max="150" value="20" required></label>
 <button class="primary" id="generate" disabled>Proposer une playlist</button>
 </form>
-<section class="plBox" id="savedLists"><h2>Brouillons enregistrés</h2><div id="drafts"></div></section>
+
 </div>
 <section id="editor" class="plBox">
 <div class="plStage"><span class="plNum">3</span> Écouter et ajuster</div>
@@ -45,7 +49,7 @@
 <p>La proposition apparaîtra ici. Écoute un titre avec ▶, change sa place ou demande un remplacement.</p>
 </div>
 <div class="plStage plSave"><span class="plNum">4</span> Enregistrer</div>
-<p class="plLocal">Retrouve ta playlist dans les brouillons de ton compte SupraBox. L’envoi à Jellyfin est facultatif.</p>
+<p class="plLocal">Retrouve ta playlist dans Mes playlists. L’envoi à Jellyfin est facultatif.</p>
 <div id="playlist"></div>
 </section>
 <section id="plSession" class="plBox" aria-label="Session personnelle Jellyfin">
@@ -80,7 +84,7 @@
 </section></div></section>
 <section id="shared" hidden aria-labelledby="sharedTitle">
 <div class="hero"><div><h1 id="sharedTitle">Playlists partagées</h1>
-<p>Invite des comptes SupraBox sans partager ton historique ni tes brouillons personnels.</p></div></div>
+<p>Invite des comptes SupraBox sans partager ton historique ni tes playlists personnelles.</p></div></div>
 <div class="composer">
 <section class="plBox">
 <div class="musicHeading"><h2>Mes listes</h2><button id="sharedRefresh">Actualiser</button></div>

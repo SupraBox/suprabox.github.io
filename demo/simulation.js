@@ -455,8 +455,18 @@
    return {fileId:t.fileId,eventId:'demo'+i,startedAt:now()-600-i*8250,
     reason:skip?'skip':'ended',playedMs:skip?4000:t.durationMs,qualified:!skip}
   })
+  const saved={drafts:{},dynamic:{},serial:0}
+  for(const [index,count] of [[3,10],[2,15],[1,12]]){
+   const [name,description,test]=moods[index]
+   const ids=tracks.filter(test).slice(0,count).map(t=>t.fileId)
+   if(!ids.length)continue
+   const draftId=newId(saved)
+   saved.drafts[draftId]={draftId,revision:1,name,title:name,description,profileIds:['local'],
+    pinned:[],excluded:[],examples:[],count:ids.length,ids}
+   if(index===2)saved.dynamic[draftId]={days:7,next:now()+7*day,rate:30,recent:0,count:ids.length,status:'Démo locale'}
+  }
   return {events,history:true,likes:tracks.slice(0,24).filter((_,i)=>i%3===1).map(t=>t.fileId),
-   pref:{},ignored:{},level:55,drafts:{},preview:null,serial:0,weekly:{},dynamic:{},auto:true}
+   pref:{},ignored:{},level:55,...saved,preview:null,weekly:{},auto:true}
  }
  const albumCover=a=>'/demo/art.svg#'+encodeURIComponent(a.cover)
  function insights(path,params,tracks){
