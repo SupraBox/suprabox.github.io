@@ -40,5 +40,27 @@ docker compose ps -a</code></pre>
 <section class="steps"><span>04</span><div><h2>Lance ta première écoute</h2>
 <p>Dans l’assistant, vérifie les dossiers, sélectionne ton profil puis choisis <strong>Indexer ma bibliothèque</strong>. Ouvre un album dans Bibliothèque et lance une piste.</p>
 <p>Pour changer de profil ou ajuster un seul module, ouvre <strong>Paramètres → Intégrations → Profil de fonctionnement</strong>, puis sélectionne <strong>Enregistrer le profil</strong>. Ce choix s’applique à tous les comptes. Les permissions des dossiers restent inchangées.</p></div></section>
+<section class="steps" id="extensions"><span>+</span><div>
+<h2>Crée ta propre extension</h2>
+<p>Pour ajouter un lien de recherche, crée un fichier <code>suprabox.json</code> à la racine d’un dépôt GitHub ou d’une archive ZIP. Remplace l’adresse d’exemple par celle de ton catalogue. Au clic, SupraBox remplace <code>{q}</code> par la recherche et ouvre le site choisi.</p>
+<pre><code>{
+  "api": 1,
+  "id": "mon-catalogue",
+  "name": "Mon catalogue",
+  "version": "1.0.0",
+  "type": "search-link",
+  "url": "https://example.org/search?q={q}"
+}</code></pre>
+<p>Pour afficher un classement dans Découverte, utilise le type <code>json-chart</code> avec l’adresse HTTPS d’une API publique sans authentification ni redirection. Elle doit renvoyer le pays, la semaine et jusqu’à 200 albums au format suivant.</p>
+<pre><code>{
+  "country": "FR",
+  "week": "2026-W01",
+  "albums": [
+    {"rank": 1, "artist": "Alba", "title": "Rivage"}
+  ]
+}</code></pre>
+<p>Avec un compte administrateur, ouvre <strong>Paramètres → Extensions</strong>, choisis GitHub ou ZIP, vérifie la source, puis installe et active l’extension. Utilise uniquement des données que tu as le droit de réutiliser. N’inclus aucun secret dans le fichier.</p>
+<details lang="en"><summary>English · Create your own extension</summary><p>Place <code>suprabox.json</code> at the root of your GitHub repository or ZIP archive. Use <code>search-link</code> with a search URL containing <code>{q}</code>, or <code>json-chart</code> with a public HTTPS endpoint returning the chart format above. Do not include secrets. As an administrator, open Settings → Extensions, verify the source, install and enable it.</p></details>
+</div></section>
 </main><footer class="wrap"><div class="support"><span>Si SupraBox t’est utile, tu peux faire un don libre, sans contrepartie.</span>
 <a href="https://ko-fi.com/supradolph" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM17 9h2a3 3 0 0 1 0 6h-2M7 3v2m4-2v2m4-2v2M3 22h16"/></svg>Soutenir sur Ko-fi ↗</a></div><a href="/">← Retour au site</a><a href="/demo/">Essayer la démo →</a></footer></body></html>

@@ -173,3 +173,7 @@ header .brand img{width:clamp(128px,18vw,186px);height:auto;display:block}
  .brand-signature img{border-radius:12px}
  .brand-signature{margin-bottom:18px}
 }
+.customExtension{display:flex;align-items:center;justify-content:space-between;gap:16px 36px;flex-wrap:wrap;border-block:1px solid var(--line);margin:24px 0;padding:24px 0}
+.customExtension h3{margin:0 0 6px;font-size:23px;letter-spacing:-.035em}
+.customExtension p{max-width:65ch;color:var(--muted)}
+#extensions{scroll-margin-top:24px}
