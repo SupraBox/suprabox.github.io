@@ -1,0 +1,82 @@
+.bridge{border-top:1px solid var(--line);display:grid;grid-template-columns:37% 58%;justify-content:space-between;align-items:center;padding-block:clamp(42px,5vw,84px)}
+.bridge .eyebrow{justify-content:flex-start}
+.bridge h2{font-size:clamp(40px,4.4vw,70px);line-height:1.04;margin:22px 0}
+.bridge h2 em{display:block}
+.bridge-intro p:not(.eyebrow){color:var(--muted);max-width:38ch;font-size:clamp(16px,1.3vw,20px);margin-top:16px}
+.bridge-tour{min-width:0}
+.bridge-stage{position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:1.82;border-radius:22px;border:1px solid var(--line);background:radial-gradient(ellipse at 51% 65%,#384d39 0%,transparent 66%),linear-gradient(137deg,#192722,#0e1816)}
+.bridge-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(#bcffc046 1px,transparent 1px) center/18px 18px;mask-image:linear-gradient(90deg,black,transparent 45%,transparent 55%,black)}
+.bridge-scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(4%) scale(.96);transition:opacity .35s,transform .6s cubic-bezier(.15,.6,.25,1);font-size:2.45cqw;color:#c7d4d0;line-height:1.25}
+.bridge-scene.active{opacity:1;transform:none;z-index:1}
+.bridge-scene small{font-size:1.7cqw;letter-spacing:.08em;font-weight:600;color:var(--green)}
+.bridge-scene b{display:block;color:white;font-size:3.85cqw;letter-spacing:-.04em;margin-block:1cqw .4cqw}
+.br-pc,.br-tv,.br-phone,.br-home{position:relative;border:.86cqw solid #080a0b;outline:1px solid #ffffff50;box-shadow:0 3cqw 6cqw #0009;background:#151d1b;border-radius:2cqw;padding:2.15cqw 3cqw;width:69cqw}
+.br-pc:after{content:"";position:absolute;top:100%;left:-6cqw;right:-6cqw;height:1.9cqw;background:linear-gradient(#8d9b95,#4c5956);border-radius:.3cqw .3cqw 2cqw 2cqw}
+.br-toolbar,.br-track,.br-controls,.br-wave,.br-voice,.br-reprise{display:flex;align-items:center}
+.br-toolbar{gap:1cqw;font-size:2cqw;color:#fff;font-weight:bold}
+.br-toolbar img{width:3cqw}
+.br-toolbar span{margin-left:auto;color:var(--muted);font-size:1.7cqw}
+.br-track{gap:4cqw;margin:2.4cqw 0}
+.br-track img{width:22cqw;border-radius:.9cqw}
+.br-controls{gap:2.5cqw;color:white;margin-top:1.7cqw}
+.br-controls svg{width:2.8cqw;height:2.8cqw}
+.br-controls svg:first-child{transform:rotate(180deg)}
+.br-controls svg:nth-child(2){background:var(--green);color:var(--ink);border-radius:50%;padding:1.5cqw;width:6cqw;height:6cqw}
+.br-wave{font-size:1.95cqw;font-variant-numeric:tabular-nums;gap:1.3cqw}
+.br-wave svg{width:0;flex:1;height:4cqw;stroke-width:1.6;color:#788982}
+.br-wave svg path+path{stroke:var(--green)}
+.br-phone{display:grid;justify-items:center;width:25cqw;border-radius:3.8cqw;padding:2.7cqw 1.8cqw;background:linear-gradient(#4b3530,#151e1c);font-size:2.1cqw}
+.br-phone img{width:100%;margin-block:2cqw .6cqw;border-radius:1.2cqw}
+.br-phone b{font-size:2.9cqw}
+.br-phone .br-wave{width:100%;margin-top:1cqw;gap:.6cqw;font-size:1.55cqw}
+.br-reprise,.br-voice{position:absolute;gap:1.1cqw;box-shadow:0 1.3cqw 3cqw #0005;background:var(--green);color:var(--ink);padding:1.6cqw 2.4cqw;border-radius:6cqw;font-size:2.5cqw;font-weight:bold}
+.br-reprise{left:60%;top:20%}
+.br-reprise svg,.br-voice svg{width:3.6cqw;height:3.6cqw}
+.br-sender{position:absolute;left:12%;width:21cqw}
+.br-sender img{margin:0}
+.br-sender small{font-size:1.55cqw}
+.br-board{position:absolute;right:10%;width:34cqw;background:linear-gradient(155deg,#33433e,#151d1b 65%);border:1px solid #89978e;box-shadow:0 2cqw #111917,0 2.25cqw #667369,0 3cqw 5cqw #0009;padding:3.4cqw;text-align:center;border-radius:2.8cqw;letter-spacing:-.02em;color:white;font-size:2.75cqw;font-weight:bold}
+.br-board img{width:7cqw;display:block;margin:0 auto 2cqw}
+.br-board span{display:block;margin:0 auto 2cqw;background:repeating-linear-gradient(90deg,#0d1413 0 5%,transparent 5% 10%);height:1.5cqw;width:90%}
+.br-board:after{content:"";position:absolute;bottom:-1.55cqw;left:4cqw;width:.8cqw;height:.8cqw;border-radius:100%;background:var(--green);box-shadow:0 0 1.2cqw var(--green)}
+.br-air{position:absolute;left:33%;width:23%;border-top:2px dashed #c6f88580}
+.br-air:before{content:"";position:absolute;left:45%;top:-.92cqw;width:1.6cqw;height:1.6cqw;border-radius:50%;background:var(--green);box-shadow:0 0 1.4cqw var(--green)}
+.bridge.playing .active .br-air:before{animation:br-air 1.35s infinite linear}
+@keyframes br-air{from{left:0}to{left:95%}}
+.br-tv{width:79cqw;aspect-ratio:16/9;border-radius:.8cqw;background:linear-gradient(155deg,#653d2c,#294648 75%,#132930);padding:3cqw 4cqw}
+.br-tv:before,.br-tv:after{position:absolute;content:"";top:100%;width:1.5cqw;height:3cqw;background:#0b100f;left:9%;transform:skew(-32deg)}
+.br-tv:after{left:89%;transform:skew(32deg)}
+.br-tv .br-track img{width:26cqw;border-radius:0}
+.br-tv b{font-size:4.7cqw}
+.br-tv p{margin-top:1.8cqw;font-size:2cqw}
+.br-home{width:65cqw;background:#1a2934;border-radius:3cqw;border:none;margin-top:-5cqw;padding:3.5cqw 4cqw 5cqw}
+.br-home .br-toolbar,.br-home small{color:#8edbff}
+.br-home.paused .br-wave svg path+path{stroke:#8edbff}
+.br-home .br-toolbar{font-size:2.6cqw}
+.br-home .br-toolbar span{font-size:2.2cqw}
+.br-home .br-track img{width:16cqw}
+.br-voice{bottom:9%;background:#c8edff}
+.bridge-toolbar:not([hidden]),.bridge-steps,.bridge-toolbar button{display:flex;align-items:center}
+.bridge-toolbar{gap:clamp(12px,2vw,24px);margin-top:14px}
+.bridge-toolbar button{min-width:44px;min-height:44px;justify-content:center}
+.bridge-toggle{border-radius:100%;border:1px solid #ffffff38}
+.bridge-toggle svg{width:16px}
+.bridge-steps{flex:1;gap:4px}
+.bridge-steps button{flex:1;color:var(--muted);position:relative;padding-bottom:5px}
+.bridge-steps button:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:3px;background:var(--line)}
+.bridge-steps button[aria-pressed=true]:after{background:var(--green)}
+.bridge-steps button[aria-pressed=true],.bridge-toolbar button:hover{color:var(--green)}
+.bridge-caption{margin-top:15px;text-align:center;min-height:3em;font-weight:550}
+@media(max-width:850px){
+.bridge{grid-template-columns:100%;gap:24px}
+.bridge-intro p:not(.eyebrow){max-width:60ch}
+.bridge h2 em{display:inline;white-space:nowrap}
+.bridge .eyebrow{font-size:11px;letter-spacing:1.3px}
+.bridge-stage{aspect-ratio:1.6}
+.bridge-caption{min-height:3em;font-size:15px}
+.bridge-steps button{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+.bridge-scene{transition:none}
+.bridge.playing .active .br-air:before{animation:none}
+}

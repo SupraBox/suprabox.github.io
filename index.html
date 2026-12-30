@@ -14,6 +14,8 @@
 <link rel="icon" href="assets/logo.svg">
 <link rel="stylesheet" href="site.css">
 <script src="demo.js" defer></script>
+<link rel="stylesheet" href="bridge.css">
+<script src="bridge.js" defer></script>
 </head>
 <body id="haut">
 <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -89,6 +91,59 @@
 <a href="#demo" data-start="0"><svg><use href="#lib"/></svg><h2>Parcours tes albums</h2><p>Retrouve tes artistes, tes favoris et les différentes éditions de chaque album.</p></a>
 <a href="#demo" data-start="1"><svg><use href="#tag"/></svg><h2>Vérifie avant de corriger</h2><p>Compare les titres avec MusicBrainz et prévisualise les changements avant de les appliquer.</p></a>
 <a href="#demo" data-start="2"><svg><use href="#wave"/></svg><h2>Garde le fil</h2><p>Continue à écouter pendant que tu navigues et pilote ta file depuis un autre appareil.</p></a>
+</section>
+<section class="wrap bridge" id="bridge" aria-labelledby="bridge-title">
+<div class="bridge-intro">
+<p class="eyebrow"><i></i> SupraBox Bridge · En développement</p>
+<h2 id="bridge-title">Du bureau <em>au salon.</em></h2>
+<p>Avec SupraBox Bridge, un Raspberry Pi relié en HDMI à ton ampli et à ta TV devient un lecteur pour ta collection musicale.</p>
+<p>On prépare aussi le pilotage à la voix avec Home Assistant.</p>
+</div>
+<div class="bridge-tour" role="group" aria-label="Animation silencieuse du parcours d’écoute">
+<div class="bridge-stage" aria-hidden="true">
+<div class="bridge-scene active">
+<div class="br-pc">
+<div class="br-toolbar"><img src="assets/logo.svg" alt="">SupraBox<span>● ● ●</span></div>
+<div class="br-track"><img src="assets/rivage.svg" alt=""><div><small>LECTEUR WEB</small><b>À marée haute</b>Alba Sola<br><span class="br-controls"></span></div></div>
+<div class="br-wave"></div>
+</div>
+</div>
+<div class="bridge-scene">
+<div class="br-phone"><small>● &nbsp; SupraBox</small><img src="assets/rivage.svg" alt=""><b>À marée haute</b>Alba Sola<div class="br-wave"></div><span class="br-controls"></span></div>
+<div class="br-reprise"><svg><use href="#wave"/></svg> Reprise à 1:28</div>
+</div>
+<div class="bridge-scene">
+<div class="br-phone br-sender"><img src="assets/rivage.svg" alt=""><b>Salon</b><small>FLAC → Bridge</small></div>
+<div class="br-air"></div>
+<div class="br-board"><span></span><img src="assets/logo.svg" alt="">SupraBox Bridge</div>
+</div>
+<div class="bridge-scene">
+<div class="br-tv">
+<div class="br-toolbar"><img src="assets/logo.svg" alt="">SupraBox<span>Immersif &nbsp; ● · ·</span></div>
+<div class="br-track"><img src="assets/rivage.svg" alt=""><div><small>EN LECTURE</small><b>À marée haute</b>Alba Sola<p>Rivage</p></div></div>
+<div class="br-wave"></div>
+</div>
+</div>
+<div class="bridge-scene">
+<div class="br-home">
+<div class="br-toolbar">Home Assistant<span>Concept</span></div>
+<div class="br-track"><img src="assets/rivage.svg" alt=""><div><small class="br-room">SALON</small><b>À marée haute</b>Alba Sola</div></div>
+<div class="br-wave"></div>
+</div>
+<div class="br-voice"><svg><use href="#wave"/></svg>« Pause dans le salon »</div>
+</div>
+</div>
+<div class="bridge-toolbar" hidden>
+<button class="bridge-toggle" aria-label="Lire l’animation"><svg aria-hidden="true"><use href="#play"/></svg></button>
+<div class="bridge-steps" role="group" aria-label="Afficher une étape et suspendre l’animation">
+<button aria-label="Lecteur web" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button>
+<button aria-label="Reprise sur mobile"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></button>
+<button aria-label="Transfert au Bridge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V5h18v14h-7M3 12q7 0 7 7M3 16q3 0 3 3M3 19h.1"/></svg></button>
+<button aria-label="Télévision"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="m8 18-3 3m11-3 3 3"/></svg></button>
+<button aria-label="Home Assistant, aperçu du projet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 2l9 8v11H3Z"/><use href="#wave" width="11" height="11" x="6.5" y="9"/></svg></button>
+</div></div>
+<p class="bridge-caption"></p>
+</div>
 </section>
 <section class="wrap faq" id="faq"><h2>Questions fréquentes</h2>
 <div><details><summary>Où sont stockés mes albums ?</summary><p>SupraBox lit les fichiers de ton serveur. Tu choisis les dossiers à lui donner et tu gardes la main sur tes originaux.</p></details>
