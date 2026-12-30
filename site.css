@@ -177,3 +177,14 @@ header .brand img{width:clamp(128px,18vw,186px);height:auto;display:block}
 .customExtension h3{margin:0 0 6px;font-size:23px;letter-spacing:-.035em}
 .customExtension p{max-width:65ch;color:var(--muted)}
 #extensions{scroll-margin-top:24px}
+header nav{white-space:nowrap}
+.coffee{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-left:-14px}
+.coffee:hover,.coffee:focus-visible{background:#ffffff16;outline:1px solid var(--green)}
+@media(max-width:850px){.coffee{margin-left:-8px}}
+@media(max-width:460px){
+ header nav{gap:9px}
+ header .demoVerb{display:none}
+ header .outline span::first-letter{text-transform:uppercase}
+ header .brand img{width:clamp(100px,30vw,129px)}
+ .coffee{margin-left:-5px}
+}
