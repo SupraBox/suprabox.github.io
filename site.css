@@ -188,3 +188,28 @@ header nav{white-space:nowrap}
  header .brand img{width:clamp(100px,30vw,129px)}
  .coffee{margin-left:-5px}
 }
+
+/* Installation de la bêta */
+.release{scroll-margin:20px}
+.release-links{display:flex;flex-wrap:wrap;gap:10px 24px;color:var(--muted);font-size:15px;margin-top:16px}
+.release-links a:hover,.intro .eyebrow a:hover{color:var(--green);text-decoration:underline}
+.downloads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+.downloads a{display:flex;flex-direction:column;background:#141c19;border:1px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;font-weight:400}
+.downloads a:hover,.downloads a:focus-visible{border-color:var(--green);text-decoration:none}
+.downloads img{width:100%;display:block}
+.downloads span{padding:18px;display:flex;flex-direction:column;flex:1;gap:8px}
+.downloads b{font-size:22px;letter-spacing:-.03em}
+.downloads small{font-size:16px;color:var(--muted);flex:1}
+.downloads strong{margin-top:8px;color:var(--green);font-size:15px;overflow-wrap:anywhere}
+.steps .downloads{grid-template-columns:1fr;gap:12px}
+.steps .downloads a{display:grid;grid-template-columns:25% 1fr}
+.steps .downloads img{height:100%;object-fit:cover}
+.steps .downloads span{padding:14px 18px;gap:3px}
+@media(max-width:850px){
+.downloads{grid-template-columns:1fr}
+.downloads a,.steps .downloads a{display:grid;grid-template-columns:25% 1fr}
+.downloads img{height:100%;object-fit:cover}
+.downloads span,.steps .downloads span{padding:12px;gap:3px;min-width:0}
+.downloads small{font-size:14px}.downloads strong{font-size:13px}
+.release h2{overflow-wrap:anywhere}
+}

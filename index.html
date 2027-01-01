@@ -10,9 +10,9 @@
 <meta property="og:image:height" content="400">
 <meta property="og:image:alt" content="SupraBox · Ta musique, chez toi.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Organise et écoute ta collection musicale depuis ton propre serveur. Découvre SupraBox avec 30 albums fictifs.">
+<meta name="description" content="SupraBox 1.4.4-beta.2 est disponible sur GitHub et Docker pour Linux AMD64. Choisis ton profil et profite de ta musique chez toi.">
 <link rel="icon" href="assets/logo.svg">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=144b2">
 <script src="demo.js" defer></script>
 <link rel="stylesheet" href="bridge.css">
 <script src="bridge.js" defer></script>
@@ -35,11 +35,11 @@
 <svg id="ribbon" viewBox="0 0 1440 670" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div class="wrap hero">
 <section class="intro">
-<p class="eyebrow"><i></i> Serveur musical modulaire</p>
+<p class="eyebrow"><i></i> <a href="https://github.com/SupraBox/suprabox/releases/tag/v1.4.4-beta.2">1.4.4-beta.2 disponible ↗</a></p>
 <h1>Ta musique,<br><em>chez toi.</em></h1>
 <p class="lead">Écoute tes albums sur ton serveur. Active les modules dont tu as besoin pour corriger les titres, ranger ta collection ou préparer des copies pour le mobile.</p>
-<a class="cta" href="/demo/"><svg><use href="#play"/></svg>Essayer la démo</a>
-<a class="more" href="/getting-started/">Guide de démarrage <span>→</span></a>
+<a class="cta" href="#installer">Installer avec Docker <svg><use href="#arrow"/></svg></a>
+<a class="more" href="/demo/"><svg><use href="#play"/></svg>Essayer la démo</a>
 </section>
 <section id="demo" aria-label="Démo interactive de SupraBox">
 <div class="app">
@@ -69,6 +69,14 @@
 <p class="caption">Aperçu silencieux · 3 extraits audio dans la démo</p>
 </section>
 </div></div>
+<section class="wrap modular release" id="installer" aria-labelledby="release-title">
+<p class="eyebrow"><i></i> Linux AMD64 · Ubuntu 24.04 LTS</p>
+<h2 id="release-title">SupraBox 1.4.4-beta.2 est disponible.</h2>
+<p>Choisis un fichier Docker Compose pour démarrer sur ton serveur. Pour cette bêta, utilise une copie de ta collection sur un réseau privé.</p>
+<div class="downloads"><a href="https://github.com/SupraBox/suprabox/releases/download/v1.4.4-beta.2/compose.ecoute.yaml"><img src="/assets/listening.svg" alt=""><span><b>Écoute</b><small>Écoute et crée des playlists. Tes fichiers restent en lecture seule.</small><strong>↓ compose.ecoute.yaml</strong></span></a><a href="https://github.com/SupraBox/suprabox/releases/download/v1.4.4-beta.2/compose.organisation.yaml"><img src="/assets/management.svg" alt=""><span><b>Organisation</b><small>Corrige les tags et range tes albums dans ta bibliothèque.</small><strong>↓ compose.organisation.yaml</strong></span></a><a href="https://github.com/SupraBox/suprabox/releases/download/v1.4.4-beta.2/compose.complet.yaml"><img src="/assets/full.svg" alt=""><span><b>Complet</b><small>Importe tes FLAC, retague et crée tes copies Opus ou MP3.</small><strong>↓ compose.complet.yaml</strong></span></a></div>
+<a class="guideLink" href="/getting-started/">Installer SupraBox pas à pas →</a>
+<div class="release-links"><a href="https://github.com/SupraBox/suprabox/releases/tag/v1.4.4-beta.2">Notes de version ↗</a><a href="https://github.com/SupraBox/suprabox">Code sur GitHub ↗</a><a href="https://github.com/orgs/SupraBox/packages/container/package/suprabox">Image GHCR ↗</a></div>
+</section>
 <section class="wrap modular" id="modules">
 <p class="eyebrow"><i></i> À la carte</p>
 <h2>Un lecteur, sept modules intégrés.</h2>

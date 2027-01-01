@@ -8,38 +8,36 @@
 <meta property="og:image:height" content="400">
 <meta property="og:image:alt" content="SupraBox · Ta musique, chez toi.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/logo.svg"><link rel="stylesheet" href="/site.css"></head>
+<link rel="icon" href="/assets/logo.svg"><link rel="stylesheet" href="/site.css?v=144b2"></head>
 <body><header class="wrap"><a class="brand" href="/"><img src="/assets/suprabox.svg" alt="SupraBox" width="186" height="38"></a>
 <nav><a href="/#modules">Modules</a><a href="/demo/" class="outline">Essayer la démo</a></nav></header>
 <main class="wrap start">
 <p class="eyebrow"><i></i> Guide de démarrage</p>
 <h1>Ton premier album dans SupraBox</h1>
-<p class="introText">Commence avec un dossier de musique en lecture seule. La bibliothèque et le lecteur fonctionnent sans Jellyfin.</p>
-<a class="guideLink" href="/demo/">Pas encore accès aux sources privées ? Essayer la démo →</a>
-<section class="steps"><span>01</span><div><h2>Choisis ton point de départ</h2>
-<p><strong>Écoute</strong> suffit pour écouter tes fichiers, créer des playlists et lancer une radio. C’est le profil proposé à la première installation.</p>
-<p><strong>Organisation</strong> ajoute la correction des tags, la vérification des fichiers et le rangement des dossiers.</p>
-<p><strong>Complet</strong> ajoute les imports et la création de copies d’écoute en Opus ou MP3.</p>
-<a href="/#modules">Comparer les sept modules →</a></div></section>
+<p class="introText">Installe SupraBox 1.4.4-beta.2 avec Docker Compose sur un serveur Linux AMD64. L’image est prête à télécharger. Jellyfin est facultatif.</p>
+<div class="release-links"><a href="https://github.com/SupraBox/suprabox/releases/tag/v1.4.4-beta.2">Notes de version ↗</a><a href="https://github.com/SupraBox/suprabox">Code sur GitHub ↗</a><a href="https://github.com/orgs/SupraBox/packages/container/package/suprabox">Image GHCR ↗</a></div>
+<section class="steps"><span>01</span><div><h2>Choisis ton profil Docker Compose</h2>
+<p>Pour importer et retaguer tes albums, choisis <strong>Complet</strong>. Organisation et Complet ont accès en écriture à tes archives et à ta bibliothèque.</p>
+<div class="downloads"><a href="https://github.com/SupraBox/suprabox/releases/download/v1.4.4-beta.2/compose.ecoute.yaml"><img src="/assets/listening.svg" alt=""><span><b>Écoute</b><small>Écoute et crée des playlists. Tes fichiers restent en lecture seule.</small><strong>↓ compose.ecoute.yaml</strong></span></a><a href="https://github.com/SupraBox/suprabox/releases/download/v1.4.4-beta.2/compose.organisation.yaml"><img src="/assets/management.svg" alt=""><span><b>Organisation</b><small>Corrige les tags et range tes albums dans ta bibliothèque.</small><strong>↓ compose.organisation.yaml</strong></span></a><a href="https://github.com/SupraBox/suprabox/releases/download/v1.4.4-beta.2/compose.complet.yaml"><img src="/assets/full.svg" alt=""><span><b>Complet</b><small>Importe tes FLAC, retague et crée tes copies Opus ou MP3.</small><strong>↓ compose.complet.yaml</strong></span></a></div>
+<p>Enregistre un seul de ces fichiers sous <code>compose.yaml</code> dans un dossier vide. Chaque profil utilise l’empreinte vérifiée de l’image <code>ghcr.io/suprabox/suprabox:1.4.4-beta.2</code>.</p>
+<p>Pour cette bêta, reste en réseau privé et utilise une copie de tes fichiers et des sauvegardes de confiance. Consulte les <a href="https://github.com/SupraBox/suprabox/blob/v1.4.4-beta.2/SECURITY.md">limites de sécurité</a> avant l’installation.</p></div></section>
 <section class="steps"><span>02</span><div><h2>Prépare tes dossiers</h2>
-<p>Pour cet essai local, il te faut les sources de SupraBox et Docker avec Compose. Dans un terminal macOS ou Linux, ouvre le dossier du projet puis exécute ces commandes.</p>
+<p>Ouvre un terminal dans ce dossier avec un compte non root qui a accès à Docker. Pour une première installation, crée les dossiers et génère ton mot de passe avec OpenSSL.</p>
 <pre><code>docker compose version
 mkdir -p data/inbox data/archive data/library data/state
-cp -n .env.example .env
-chmod 600 .env</code></pre>
-<p>Dans <code>.env</code>, donne à <code>SUPRABOX_PASSWORD</code> une valeur unique d’au moins 16 caractères. Adapte <code>PUID</code> et <code>PGID</code> au compte qui peut lire tes fichiers. Garde <code>BIND_ADDRESS=127.0.0.1</code> pour cet essai local.</p>
-<details open><summary>J’ai déjà des MP3 ou des Opus</summary><p>Indique le chemin absolu de leur dossier dans <code>LIBRARY_PATH</code>. Tu peux laisser les dossiers d’archives et d’import vides.</p></details>
-<details><summary>J’ai des originaux FLAC</summary><p>Indique leur dossier dans <code>ARCHIVE_PATH</code>. Si tu as aussi des copies MP3 ou Opus, utilise un dossier distinct dans <code>LIBRARY_PATH</code>.</p></details>
-<p>Vérifie les chemins. Garde les trois accès musicaux sur <code>ro</code> et le dossier d’import vide. Seul <code>/state</code> a besoin d’être modifiable pour ce premier essai.</p></div></section>
+umask 077
+printf 'PUID=%s\nPGID=%s\nSUPRABOX_PASSWORD=%s\n' "$(id -u)" "$(id -g)" "$(openssl rand -hex 24)" &gt; .env</code></pre>
+<p>Garde <code>.env</code> confidentiel. Ne le recrée pas lors d’une mise à jour.</p>
+<p>Place tes copies d’écoute dans <code>data/library</code> et tes archives FLAC dans <code>data/archive</code>. Avec le profil Complet, dépose les albums à importer dans <code>data/inbox</code>.</p></div></section>
 <section class="steps"><span>03</span><div><h2>Démarre le serveur</h2>
-<pre><code>docker compose config --quiet
-docker compose build init-state
-docker compose up -d
+<pre><code>docker compose config --quiet &amp;&amp; docker compose up -d
 docker compose ps -a</code></pre>
-<p>Sur ce même ordinateur, ouvre <code>http://127.0.0.1:8787/</code> et connecte-toi avec <code>admin</code> et ton mot de passe initial.</p></div></section>
+<p>Les deux services d’initialisation se terminent avec le code 0. Quand le service <code>app</code> est sain, ouvre <code>http://127.0.0.1:8787/</code> sur le serveur et connecte-toi avec <code>admin</code> et le mot de passe de <code>.env</code>.</p>
+<details><summary>Portainer indique « No such image »</summary><p>Si tu reprends une ancienne stack avec <code>pull_policy: never</code>, remplace cette valeur par <code>missing</code> pour le service SupraBox. Vérifie que le serveur est compatible AMD64. Tu peux aussi télécharger l’image sur le serveur Docker avant de relancer la stack.</p>
+<pre><code>docker pull ghcr.io/suprabox/suprabox:1.4.4-beta.2</code></pre></details></div></section>
 <section class="steps"><span>04</span><div><h2>Lance ta première écoute</h2>
 <p>Dans l’assistant, vérifie les dossiers, sélectionne ton profil puis choisis <strong>Indexer ma bibliothèque</strong>. Ouvre un album dans Bibliothèque et lance une piste.</p>
-<p>Pour changer de profil ou ajuster un seul module, ouvre <strong>Paramètres → Intégrations → Profil de fonctionnement</strong>, puis sélectionne <strong>Enregistrer le profil</strong>. Ce choix s’applique à tous les comptes. Les permissions des dossiers restent inchangées.</p></div></section>
+<p>Pour changer de profil ou ajuster un seul module, ouvre les paramètres de SupraBox et enregistre ton choix. Ce choix s’applique à tous les comptes. Les permissions des dossiers restent inchangées.</p></div></section>
 <section class="steps" id="extensions"><span>+</span><div>
 <h2>Crée ta propre extension</h2>
 <p>Pour ajouter un lien de recherche, crée un fichier <code>suprabox.json</code> à la racine d’un dépôt GitHub ou d’une archive ZIP. Remplace l’adresse d’exemple par celle de ton catalogue. Au clic, SupraBox remplace <code>{q}</code> par la recherche et ouvre le site choisi.</p>
@@ -59,8 +57,8 @@ docker compose ps -a</code></pre>
     {"rank": 1, "artist": "Alba", "title": "Rivage"}
   ]
 }</code></pre>
-<p>Avec un compte administrateur, ouvre <strong>Paramètres → Extensions</strong>, choisis GitHub ou ZIP, vérifie la source, puis installe et active l’extension. Utilise uniquement des données que tu as le droit de réutiliser. N’inclus aucun secret dans le fichier.</p>
-<details lang="en"><summary>English · Create your own extension</summary><p>Place <code>suprabox.json</code> at the root of your GitHub repository or ZIP archive. Use <code>search-link</code> with a search URL containing <code>{q}</code>, or <code>json-chart</code> with a public HTTPS endpoint returning the chart format above. Do not include secrets. As an administrator, open Settings → Extensions, verify the source, install and enable it.</p></details>
+<p>Avec un compte administrateur, ouvre <strong>Paramètres → Intégrations et extensions</strong>, choisis GitHub ou ZIP, vérifie la source, puis installe et active l’extension. Utilise uniquement des données que tu as le droit de réutiliser. N’inclus aucun secret dans le fichier.</p>
+<details lang="en"><summary>English · Create your own extension</summary><p>Place <code>suprabox.json</code> at the root of your GitHub repository or ZIP archive. Use <code>search-link</code> with a search URL containing <code>{q}</code>, or <code>json-chart</code> with a public HTTPS endpoint returning the chart format above. Do not include secrets. As an administrator, open Settings → Integrations and extensions, verify the source, install and enable it.</p></details>
 </div></section>
 </main><footer class="wrap"><div class="support"><span>Si SupraBox t’est utile, tu peux faire un don libre, sans contrepartie.</span>
 <a href="https://ko-fi.com/supradolph" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM17 9h2a3 3 0 0 1 0 6h-2M7 3v2m4-2v2m4-2v2M3 22h16"/></svg>Soutenir sur Ko-fi ↗</a></div><a href="/">← Retour au site</a><a href="/demo/">Essayer la démo →</a></footer></body></html>
